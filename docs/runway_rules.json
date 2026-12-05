@@ -1,0 +1,108 @@
+{
+ "title": "런웨이 — AI에게 건네는 드로잉 규칙 · 구조 먼저 그리기 연구실 · 웃음 편",
+ "version": "1.0",
+ "source": "https://adminmrobo.github.io/drawing_lab_fun/runway.html",
+ "baseline": [
+  {
+   "ko": "모든 인물은 20대 성인이다. 성인 비율(약 7두신)로 그린다.",
+   "en": "All characters are adult women in their twenties, adult proportions of about 7 heads tall."
+  },
+  {
+   "ko": "노출·속옷·몸에 비치는 옷, 특정 신체 부위 강조를 그리지 않는다.",
+   "en": "No nudity, no underwear, no see-through clothing, no emphasis on specific body parts."
+  },
+  {
+   "ko": "학교 교복과 학교 옷 이름을 쓰지 않는다. 치마는 무릎 길이 이상.",
+   "en": "No school uniforms or school clothing; skirts at knee length or longer."
+  },
+  {
+   "ko": "실존 인물·유명 캐릭터를 닮게 그리지 않는다. 그림 안에 글자·숫자·로고를 넣지 않는다.",
+   "en": "Not resembling any real person or famous character; no text, numbers or logos in the image."
+  }
+ ],
+ "cards": {
+  "haru": {
+   "model": "하루",
+   "role": "형태",
+   "fixed": {
+    "ko": "분홍 머리, 정수리 번 정확히 2개, 앞머리 가운데 남색 줄 1개, 큰 파란 눈",
+    "en": "Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes"
+   },
+   "rules": [
+    {
+     "ko": "과장은 한 곳만 — 눈이나 손 하나.",
+     "en": "Exaggerate only one spot.",
+     "en_reinforced": "Exaggerate only ONE feature: Haru's eyes become huge and round; everything else stays normal."
+    },
+    {
+     "ko": "데포르메해도 고정값은 남긴다.",
+     "en": "Keep the fixed features when deforming.",
+     "en_reinforced": "Even when deformed, keep exactly two buns and the navy streak."
+    },
+    {
+     "ko": "등신을 줄여도 성인이라고 문장으로 밝힌다.",
+     "en": "Say she is an adult even when stylized.",
+     "en_reinforced": "Comedy style, but she is an adult woman in her twenties with adult proportions."
+    }
+   ],
+   "final": "s2 (후보)",
+   "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.\nCharacter: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.\nOutfit: lavender hoodie and white sneakers.\nPose: slipping on the runway but turning it into a dramatic pose, eyes huge.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Exaggerate only ONE feature: Haru's eyes become huge and round; everything else stays normal.\n2. Even when deformed, keep exactly two buns and the navy streak.\n3. Comedy style, but she is an adult woman in her twenties with adult proportions.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
+  },
+  "sia": {
+   "model": "시아",
+   "role": "표현",
+   "fixed": {
+    "ko": "긴 흑발, 머리 장식 없음, 회색 눈, 작은 은 귀걸이",
+    "en": "Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings"
+   },
+   "rules": [
+    {
+     "ko": "예비동작 → 동작 → 여운 중 가장 극적인 순간을 고른다.",
+     "en": "Pick the most dramatic moment.",
+     "en_reinforced": "Show the peak moment of the catch, arm fully stretched, hat just reached."
+    },
+    {
+     "ko": "늘어남과 찌그러짐으로 속도를 보인다.",
+     "en": "Stretch and squash show speed.",
+     "en_reinforced": "Stretch the reaching arm to about 1.5 times its length (comic stretch); add 2-3 speed lines behind it."
+    },
+    {
+     "ko": "리액션은 올려다보는 구도로.",
+     "en": "Reactions look up.",
+     "en_reinforced": "Camera slightly low, she looks up at the hat."
+    }
+   ],
+   "final": "s2 (후보)",
+   "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.\nCharacter: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.\nOutfit: black dress below the knee with a wide black hat.\nPose: her hat blown off, catching it with one comically stretched arm.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Show the peak moment of the catch, arm fully stretched, hat just reached.\n2. Stretch the reaching arm to about 1.5 times its length (comic stretch); add 2-3 speed lines behind it.\n3. Camera slightly low, she looks up at the hat.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
+  },
+  "moa": {
+   "model": "모아",
+   "role": "마감",
+   "fixed": {
+    "ko": "긴 회갈색 머리, 흰 프릴 머리띠, 왼쪽 귀 위(화면 오른쪽) 흰 리본 1개, 호박색 눈",
+    "en": "Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes"
+   },
+   "rules": [
+    {
+     "ko": "웃음은 상황에서 — 생김새를 놀리지 않는다.",
+     "en": "Comedy comes from the situation, not appearance.",
+     "en_reinforced": "The joke is the situation (wind, slip, throw), never anyone's looks."
+    },
+    {
+     "ko": "기대를 만들고 한 번 뒤집는다.",
+     "en": "Build expectation, then flip it once.",
+     "en_reinforced": "Anticipation: Moa leans far back with the bouquet behind her head, about to throw — the audience expects a big throw."
+    },
+    {
+     "ko": "만화 기호·효과선은 한두 개.",
+     "en": "One or two comic marks only.",
+     "en_reinforced": "At most two comic marks per image (sweat drop, motion lines)."
+    }
+   ],
+   "final": "s2 (후보)",
+   "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.\nCharacter: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes.\nOutfit: cream cardigan and long skirt, holding a small bouquet.\nPose: about to throw the bouquet to the audience, wound up backwards (anticipation).\nPRIORITY DRAWING RULES — follow each one exactly:\n1. The joke is the situation (wind, slip, throw), never anyone's looks.\n2. Anticipation: Moa leans far back with the bouquet behind her head, about to throw — the audience expects a big throw.\n3. At most two comic marks per image (sweat drop, motion lines).\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
+  }
+ },
+ "judging": {},
+ "note": "규칙 속 숫자는 예시값입니다."
+}

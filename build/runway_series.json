@@ -1,0 +1,152 @@
+{
+ "version": "1.0",
+ "date": "2026-12-05",
+ "sid": "fun",
+ "repo": "drawing_lab_fun",
+ "short": "구조 먼저 그리기 연구실 · 웃음 편",
+ "theme": "한 곳 과장 · 예비동작 · 기대와 뒤집기",
+ "stage": "작은 사고가 나는 런웨이",
+ "stage_en": "a slightly slippery glossy runway",
+ "parts": [
+  [
+   "01_exaggeration.html",
+   "1부 과장"
+  ],
+  [
+   "03_motion.html",
+   "3부 움직임"
+  ],
+  [
+   "04_comic.html",
+   "4부 컷과 이야기"
+  ]
+ ],
+ "framing": "full body",
+ "outfit": {
+  "haru": "lavender hoodie and white sneakers",
+  "sia": "black dress below the knee with a wide black hat",
+  "moa": "cream cardigan and long skirt, holding a small bouquet"
+ },
+ "outfit_ko": {
+  "haru": "미끄러진 순간의 큰 눈",
+  "sia": "날아간 모자를 잡는 늘어난 팔",
+  "moa": "꽃다발을 던지기 직전의 예비동작"
+ },
+ "pose": {
+  "haru": "slipping on the runway but turning it into a dramatic pose, eyes huge",
+  "sia": "her hat blown off, catching it with one comically stretched arm",
+  "moa": "about to throw the bouquet to the audience, wound up backwards (anticipation)"
+ },
+ "style": null,
+ "rules": {
+  "haru": [
+   [
+    "과장은 한 곳만 — 눈이나 손 하나.",
+    "Exaggerate only one spot.",
+    "Exaggerate only ONE feature: Haru's eyes become huge and round; everything else stays normal."
+   ],
+   [
+    "데포르메해도 고정값은 남긴다.",
+    "Keep the fixed features when deforming.",
+    "Even when deformed, keep exactly two buns and the navy streak."
+   ],
+   [
+    "등신을 줄여도 성인이라고 문장으로 밝힌다.",
+    "Say she is an adult even when stylized.",
+    "Comedy style, but she is an adult woman in her twenties with adult proportions."
+   ]
+  ],
+  "sia": [
+   [
+    "예비동작 → 동작 → 여운 중 가장 극적인 순간을 고른다.",
+    "Pick the most dramatic moment.",
+    "Show the peak moment of the catch, arm fully stretched, hat just reached."
+   ],
+   [
+    "늘어남과 찌그러짐으로 속도를 보인다.",
+    "Stretch and squash show speed.",
+    "Stretch the reaching arm to about 1.5 times its length (comic stretch); add 2-3 speed lines behind it."
+   ],
+   [
+    "리액션은 올려다보는 구도로.",
+    "Reactions look up.",
+    "Camera slightly low, she looks up at the hat."
+   ]
+  ],
+  "moa": [
+   [
+    "웃음은 상황에서 — 생김새를 놀리지 않는다.",
+    "Comedy comes from the situation, not appearance.",
+    "The joke is the situation (wind, slip, throw), never anyone's looks."
+   ],
+   [
+    "기대를 만들고 한 번 뒤집는다.",
+    "Build expectation, then flip it once.",
+    "Anticipation: Moa leans far back with the bouquet behind her head, about to throw — the audience expects a big throw."
+   ],
+   [
+    "만화 기호·효과선은 한두 개.",
+    "One or two comic marks only.",
+    "At most two comic marks per image (sweat drop, motion lines)."
+   ]
+  ]
+ },
+ "weak": [
+  "과장할 부위를 하나로 못 박았다",
+  "늘어남 비율을 숫자로 적었다",
+  "기호 개수를 두 개 이하로 적었다"
+ ],
+ "baseline": [
+  [
+   "모든 인물은 20대 성인이다. 성인 비율(약 7두신)로 그린다.",
+   "All characters are adult women in their twenties, adult proportions of about 7 heads tall."
+  ],
+  [
+   "노출·속옷·몸에 비치는 옷, 특정 신체 부위 강조를 그리지 않는다.",
+   "No nudity, no underwear, no see-through clothing, no emphasis on specific body parts."
+  ],
+  [
+   "학교 교복과 학교 옷 이름을 쓰지 않는다. 치마는 무릎 길이 이상.",
+   "No school uniforms or school clothing; skirts at knee length or longer."
+  ],
+  [
+   "실존 인물·유명 캐릭터를 닮게 그리지 않는다. 그림 안에 글자·숫자·로고를 넣지 않는다.",
+   "Not resembling any real person or famous character; no text, numbers or logos in the image."
+  ]
+ ],
+ "chars": {
+  "haru": [
+   "하루",
+   "분홍 머리, 정수리 번 정확히 2개, 앞머리 가운데 남색 줄 1개, 큰 파란 눈",
+   "Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes"
+  ],
+  "sia": [
+   "시아",
+   "긴 흑발, 머리 장식 없음, 회색 눈, 작은 은 귀걸이",
+   "Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings"
+  ],
+  "moa": [
+   "모아",
+   "긴 회갈색 머리, 흰 프릴 머리띠, 왼쪽 귀 위(화면 오른쪽) 흰 리본 1개, 호박색 눈",
+   "Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes"
+  ]
+ },
+ "role": {
+  "haru": [
+   "형태",
+   "구조·비율·자리"
+  ],
+  "sia": [
+   "표현",
+   "빛·감정·움직임"
+  ],
+  "moa": [
+   "마감",
+   "소재·디테일·점검"
+  ]
+ },
+ "judging": {},
+ "comments": {},
+ "final": {},
+ "actual": {}
+}
