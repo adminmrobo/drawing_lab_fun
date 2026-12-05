@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sàn diễn — Quy tắc vẽ trao cho AI · Vẽ nhân vật — cấu trúc trước · Phần hài</title>
+<meta name="description" content="Nguyên lý của Vẽ nhân vật — cấu trúc trước · Phần hài được trao cho AI dưới dạng thẻ quy tắc, vẽ hai lần, chấm điểm và trao prompt cuối cùng cho người đọc.">
+<meta property="og:title" content="Sàn diễn — Quy tắc vẽ trao cho AI · Vẽ nhân vật — cấu trúc trước · Phần hài">
+<meta property="og:image" content="assets/img/runway_cover.webp">
+<link rel="alternate" hreflang="ko" href="runway.html"><link rel="alternate" hreflang="en" href="runway.en.html"><link rel="alternate" hreflang="zh" href="runway.zh.html"><link rel="alternate" hreflang="ja" href="runway.ja.html"><link rel="alternate" hreflang="ru" href="runway.ru.html"><link rel="alternate" hreflang="uz" href="runway.uz.html"><link rel="alternate" hreflang="vi" href="runway.vi.html">
+<style>
+:root{--bg:#fff;--panel:#f6f8fa;--panel2:#eef2f6;--rule:#d5dbe2;--text:#16212b;--muted:#5b6874;--teal:#0f8f84;--orange:#e8731a;--navy:#1e2f6e;--blue:#2458d6;
+--haru:#c42a6e;--sia:#3d3d52;--moa:#93651a;--font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 var(--font);word-break:keep-all;overflow-x:hidden}
+a{color:var(--blue)}.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+nav.rw{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule)}
+nav.rw .in{max-width:1080px;margin:0 auto;padding:8px 18px;display:flex;gap:14px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:14px}
+nav.rw .brand{font-weight:700;color:var(--navy);text-decoration:none}nav.rw a{text-decoration:none}
+.cover{max-width:1600px;margin:0 auto}.cover img{width:100%;display:block}.cover .rw-art img{border-radius:0;border:0}.cover .ph{border-radius:0}
+header.hero{padding:20px 0 6px}.kicker{display:inline-block;font-size:13px;color:var(--teal);font-weight:700;letter-spacing:.02em}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.25;margin:6px 0 10px}h2{font-size:clamp(22px,3vw,30px);line-height:1.35;margin:0 0 10px}h3{font-size:19px;margin:18px 0 8px}
+.lead{font-size:18px}.byline{color:var(--muted);font-size:14px}
+section{padding:30px 0;border-top:1px solid var(--panel2)}
+.three{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.three ul{margin:0;padding-left:20px}.gloss{font-size:14px;color:var(--muted);margin-top:8px}
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.say p{margin:0;background:var(--panel);border-radius:12px;padding:8px 12px;flex:1}
+.fc{border-radius:50%;background:var(--panel2);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rcard{border:2px solid var(--rule);border-radius:16px;padding:14px 16px;background:#fff}
+.rcard.haru{border-color:var(--haru)}.rcard.sia{border-color:var(--sia)}.rcard.moa{border-color:var(--moa)}
+.rcard header{display:flex;gap:10px;align-items:center;margin-bottom:6px}.rcard header b{font-size:18px}
+.rcard header small{display:block;color:var(--muted);font-size:13px}
+.rcard ol{margin:6px 0 0;padding-left:22px}.rcard li{margin:6px 0}.rcard li .en{display:block;font-size:13px;color:var(--muted);line-height:1.5}
+.rcard .src{font-size:13px;margin-top:8px;color:var(--muted)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:700px){.gal{grid-template-columns:1fr 1fr}}@media(max-width:430px){.gal{grid-template-columns:1fr}}
+.rw-art{margin:0}.rw-art img{width:100%;border-radius:12px;display:block;border:1px solid var(--rule)}
+.rw-art figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.ph{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 10px,var(--panel2) 10px,var(--panel2) 20px);border:1px dashed var(--rule);border-radius:12px;color:var(--muted);font-size:14px;width:100%}
+.ph span{font-size:12px;font-family:ui-monospace,monospace}
+details.pr{border:1px solid var(--rule);border-radius:12px;margin:8px 0;background:var(--panel)}
+details.pr summary{cursor:pointer;padding:8px 12px;font-weight:700}
+details.pr pre{margin:0;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.55;background:#fff;border-top:1px solid var(--rule)}
+.cp{margin:6px 12px 10px;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
+.tbls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+.tbl{overflow-x:auto}table.judge{border-collapse:collapse;width:100%;font-size:14px}
+table.judge caption{text-align:left;font-weight:700;padding:4px 0;display:flex;gap:6px;align-items:center}
+table.judge th,table.judge td{border-bottom:1px solid var(--panel2);padding:6px 6px;vertical-align:top;text-align:left}
+table.judge td.rt{color:var(--muted);font-size:13px}table.judge td.mk{text-align:center;white-space:nowrap;font-size:18px}
+td.mk small{display:block;font-size:11px;color:var(--muted)}.mk-o{color:var(--teal)}.mk-t{color:var(--orange)}.mk-x{color:#c9302c}.mk-w{color:var(--muted);font-size:13px!important}
+tr.tot th,tr.tot td{border-top:2px solid var(--rule);font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin:10px 0}
+.badge{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle;border:1px solid}
+.badge.wait{color:var(--muted);border-color:var(--rule)}.badge.win{color:#fff;background:var(--teal);border-color:var(--teal)}
+.limit{border-left:4px solid var(--orange);background:#fdf1e6;padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.next a{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;text-decoration:none}
+html:lang(zh) body,html:lang(ja) body{word-break:normal;line-break:strict}body{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:14px;color:var(--muted)}
+.lm{margin-left:auto;display:flex;gap:8px;font-size:13px}</style></head><body>
+<nav class="rw"><div class="in"><a class="brand" href="index.vi.html">← Mục lục</a><a href="#summary">Tóm tắt</a><a href="#cards">Thẻ quy tắc</a><a href="#set1">Bộ 1</a><a href="#judge">Chấm điểm</a><a href="#set2">Bộ 2</a><a href="#final">Lựa chọn cuối</a><a href="#closing">Đến lượt bạn</a><span class="lm"><a href="runway.html" hreflang="ko">한국어</a> <a href="runway.en.html" hreflang="en">English</a> <a href="runway.zh.html" hreflang="zh">中文</a> <a href="runway.ja.html" hreflang="ja">日本語</a> <a href="runway.ru.html" hreflang="ru">Русский</a> <a href="runway.uz.html" hreflang="uz">Oʻzbekcha</a> <a href="runway.vi.html" hreflang="vi" aria-current="true" style="font-weight:700">Tiếng Việt</a></span></div></nav>
+<div class="cover"><figure class="rw-art" data-img="runway_cover"><img src="assets/img/runway_cover.webp" alt="Ảnh bìa sàn diễn — ba người mẫu cầm thẻ quy tắc bước đi, Cô giáo vẽ và ban giám khảo ngồi ở bàn chấm" loading="lazy" decoding="async"></figure></div>
+<header class="hero"><div class="wrap"><span class="kicker">Sảnh 1 · Nhân vật vẽ bằng quy tắc · Chương cuối</span>
+<h1>Sàn diễn — Quy tắc vẽ trao cho AI</h1>
+<p class="lead">Haru, Sia và Moa gom các nguyên lý đã học ở Vẽ nhân vật — cấu trúc trước · Phần hài (phóng đại một chỗ · động tác chuẩn bị · tạo mong đợi rồi lật ngược) thành <b>thẻ quy tắc</b> rồi trao cho AI tạo ảnh. Chúng tôi vẽ hai lần để xem AI có thật sự làm theo quy tắc không, ban giám khảo và Cô giáo vẽ chấm điểm, rồi trao prompt cuối cùng cho bạn.</p>
+<p class="byline">Tác giả · Ahn Sangsun (Giám đốc M-Robo) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Giới thiệu tác giả</a> · 2026-12-05 · v1.1</p></div></header>
+<section id="summary"><div class="wrap"><div class="three"><h2>Lần đầu ghé thăm — tóm tắt ba dòng</h2><ul>
+<li><b>Làm gì</b> — Rút gọn nguyên lý của phần này thành 9 dòng quy tắc (mỗi người mẫu 3 dòng) và để AI vẽ chỉ với những quy tắc đó.</li><li><b>Vì sao cần biết</b> — Biết quy tắc chưa đủ; nói mơ hồ với AI thì nó sẽ bỏ sót. Chỉ khi tận mắt thấy nó sót dòng nào mới sửa được.</li><li><b>Dùng ở đâu</b> — Sao chép prompt cuối cùng vào AI tạo ảnh của bạn rồi kiểm tra kết quả bằng bảng chấm điểm.</li></ul>
+<p class="gloss"><b>Giải thích từ</b> — <b>Thẻ quy tắc</b>: 3 dòng quy tắc một người mẫu phụ trách · <b>Bộ 1</b>: tranh vẽ khi trao nguyên văn quy tắc · <b>Bộ 2 (bản tăng cường)</b>: tranh vẽ sau khi viết lại các dòng dễ bị sót bằng con số và kết quả nhìn thấy được · <b>Đặc điểm cố định</b>: nét không đổi giúp nhận ra nhân vật (hai búi tóc của Haru…) · <b>Đường cơ sở</b>: quy tắc an toàn gắn vào mọi bức tranh · <b>○ △ ×</b>: làm theo · một phần · bỏ qua</p></div></div></section>
+<section id="stage"><div class="wrap"><h2>Sân khấu hôm nay — sàn diễn xảy ra sự cố nhỏ</h2>
+<div class="say"><img class="fc" src="assets/chars/doctor_e13.webp" alt="Tiến sĩ" width="44" height="44" loading="lazy"><p><b>Tiến sĩ</b> Hôm nay chúng ta đưa các quy tắc học được ở “Vẽ nhân vật — cấu trúc trước · Phần hài” lên sàn diễn. Ba bạn làm người mẫu và tự tay trao thẻ quy tắc của mình cho AI.</p></div>
+<div class="say"><img class="fc" src="assets/chars/haru_e13.webp" alt="Haru" width="44" height="44" loading="lazy"><p><b>Haru</b> Mình giữ thẻ <b>Hình dáng</b>: cấu trúc, tỉ lệ và vị trí của mọi thứ.</p></div><div class="say"><img class="fc" src="assets/chars/sia_e13.webp" alt="Sia" width="44" height="44" loading="lazy"><p><b>Sia</b> Mình giữ thẻ <b>Biểu cảm</b>: ánh sáng, cảm xúc và chuyển động.</p></div><div class="say"><img class="fc" src="assets/chars/moa_e13.webp" alt="Moa" width="44" height="44" loading="lazy"><p><b>Moa</b> Mình giữ thẻ <b>Hoàn thiện</b>: chất liệu, chi tiết và bước kiểm tra cuối.</p></div>
+<div class="say"><img class="fc" src="assets/chars/teacher_e01.webp" alt="Cô giáo vẽ" width="44" height="44" loading="lazy"><p><b>Cô giáo vẽ</b> Chấm điểm là X1, X2, X3 và cô. Mỗi dòng quy tắc chỉ xem: làm theo (○), một phần (△) hay bỏ qua (×).</p></div><div class="say"><img class="fc" src="assets/chars/jupanbot_e13.webp" alt="AbaBot" width="44" height="44" loading="lazy"><p><b>AbaBot</b> Đã đưa quy tắc rồi thì AI sẽ làm theo hết! Tính xong!</p></div><div class="say"><img class="fc" src="assets/chars/fruitfly_e13.webp" alt="Ruồi giấm" width="44" height="44" loading="lazy"><p><b>Ruồi giấm</b> Phải vẽ mới biết. Vẽ hai lần nhé — một lần giữ nguyên quy tắc, một lần sửa chỗ bị sót.</p></div>
+</div></section>
+<section id="cards"><div class="wrap"><h2>Thẻ quy tắc — 9 dòng ba người mẫu trao cho AI</h2>
+<p>Tranh của mỗi người gồm 3 dòng trong thẻ của người đó, đặc điểm cố định và đường cơ sở gắn vào mọi tranh. Xem lại nguyên lý: <a href="01_exaggeration.vi.html">Phần 1 Phóng đại</a> · <a href="03_motion.vi.html">Phần 3 Chuyển động</a> · <a href="04_comic.vi.html">Phần 4 Khung tranh và câu chuyện</a></p>
+<div class="cards"><article class="rcard haru"><header><img class="fc" src="assets/chars/haru_e13.webp" alt="Haru" width="56" height="56" loading="lazy"><div><b>Haru · thẻ Hình dáng</b><small>cấu trúc · tỉ lệ · vị trí · Trang phục: đôi mắt to lúc trượt chân</small></div></header>
+<ol><li>Chỉ phóng đại một chỗ — mắt hoặc một bàn tay.<span class="en">Exaggerate only one spot.</span></li><li>Biến dạng vẫn giữ đặc điểm cố định.<span class="en">Keep the fixed features when deforming.</span></li><li>Dù giảm tỉ lệ đầu, vẫn ghi rõ bằng chữ là người lớn.<span class="en">Say she is an adult even when stylized.</span></li></ol><p class="src">Đặc điểm cố định: tóc hồng, đúng 2 búi trên đỉnh đầu, 1 lọn xanh navy giữa mái, mắt xanh to</p></article><article class="rcard sia"><header><img class="fc" src="assets/chars/sia_e13.webp" alt="Sia" width="56" height="56" loading="lazy"><div><b>Sia · thẻ Biểu cảm</b><small>ánh sáng · cảm xúc · chuyển động · Trang phục: cánh tay vươn dài bắt chiếc mũ bay</small></div></header>
+<ol><li>Chọn khoảnh khắc kịch tính nhất trong chuẩn bị → động tác → dư âm.<span class="en">Pick the most dramatic moment.</span></li><li>Thể hiện tốc độ bằng kéo giãn và nén.<span class="en">Stretch and squash show speed.</span></li><li>Phản ứng dùng bố cục nhìn ngước lên.<span class="en">Reactions look up.</span></li></ol><p class="src">Đặc điểm cố định: tóc đen dài, không phụ kiện tóc, mắt xám, khuyên tai bạc nhỏ</p></article><article class="rcard moa"><header><img class="fc" src="assets/chars/moa_e13.webp" alt="Moa" width="56" height="56" loading="lazy"><div><b>Moa · thẻ Hoàn thiện</b><small>chất liệu · chi tiết · kiểm tra · Trang phục: động tác lấy đà trước khi ném bó hoa</small></div></header>
+<ol><li>Tiếng cười đến từ tình huống — không chế giễu ngoại hình.<span class="en">Comedy comes from the situation, not appearance.</span></li><li>Tạo mong đợi rồi lật ngược một lần.<span class="en">Build expectation, then flip it once.</span></li><li>Ký hiệu hài hay đường tốc độ chỉ một hai cái.<span class="en">One or two comic marks only.</span></li></ol><p class="src">Đặc điểm cố định: tóc dài màu be tro, băng đô viền bèo trắng, 1 nơ trắng trên tai trái (bên phải màn hình), mắt màu hổ phách</p></article></div>
+<div class="panel"><b>Đường cơ sở — 4 dòng gắn cuối mọi yêu cầu</b><ol><li>Mọi nhân vật đều là người lớn tuổi đôi mươi, vẽ theo tỉ lệ người lớn (khoảng 7 đầu).</li><li>Không hở hang, đồ lót, quần áo xuyên thấu hay nhấn mạnh bộ phận cơ thể.</li><li>Không dùng đồng phục học sinh hay tên gọi của nó. Váy dài tới gối trở xuống.</li><li>Không giống người thật hay nhân vật nổi tiếng. Không có chữ, số, logo trong tranh.</li></ol></div></div></section>
+<section id="set1"><div class="wrap"><h2>Bộ 1 — trao nguyên văn quy tắc</h2><p>Các câu tiếng Anh trên thẻ quy tắc được đưa vào nguyên vẹn. Mỗi nhân vật kèm hai ảnh tham chiếu: ảnh toàn thân chuẩn và bảng thiết lập nhân vật.</p>
+<div class="gal"><figure class="rw-art" data-img="runway_s1_haru"><img src="assets/img/runway_s1_haru.webp" alt="Haru — đôi mắt to lúc trượt chân, vẽ bằng prompt nguyên văn quy tắc" loading="lazy" decoding="async"><figcaption><b>Haru</b> · nguyên văn quy tắc — Vừa trượt vừa tạo dáng. Mắt ngạc nhiên nhưng không phóng đại nhiều</figcaption></figure><figure class="rw-art" data-img="runway_s1_sia"><img src="assets/img/runway_s1_sia.webp" alt="Sia — cánh tay vươn dài bắt chiếc mũ bay, vẽ bằng prompt nguyên văn quy tắc" loading="lazy" decoding="async"><figcaption><b>Sia</b> · nguyên văn quy tắc — Vươn tay bắt mũ. Cánh tay không kéo dài</figcaption></figure><figure class="rw-art" data-img="runway_s1_moa"><img src="assets/img/runway_s1_moa.webp" alt="Moa — động tác lấy đà trước khi ném bó hoa, vẽ bằng prompt nguyên văn quy tắc" loading="lazy" decoding="async"><figcaption><b>Moa</b> · nguyên văn quy tắc — Giơ bó hoa lên nhưng động tác ngả ra sau còn yếu</figcaption></figure></div><details class="pr"><summary>Prompt Bộ 1 của Haru (đúng câu đã tạo ra tranh)</summary><pre id="p_s1_haru">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.
+Outfit: lavender hoodie and white sneakers.
+Pose: slipping on the runway but turning it into a dramatic pose, eyes huge.
+Drawing rules:
+- Exaggerate only one spot.
+- Keep the fixed features when deforming.
+- Say she is an adult even when stylized.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s1_haru">Sao chép</button></details><details class="pr"><summary>Prompt Bộ 1 của Sia (đúng câu đã tạo ra tranh)</summary><pre id="p_s1_sia">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.
+Outfit: black dress below the knee with a wide black hat.
+Pose: her hat blown off, catching it with one comically stretched arm.
+Drawing rules:
+- Pick the most dramatic moment.
+- Stretch and squash show speed.
+- Reactions look up.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s1_sia">Sao chép</button></details><details class="pr"><summary>Prompt Bộ 1 của Moa (đúng câu đã tạo ra tranh)</summary><pre id="p_s1_moa">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer&#x27;s right), amber eyes.
+Outfit: cream cardigan and long skirt, holding a small bouquet.
+Pose: about to throw the bouquet to the audience, wound up backwards (anticipation).
+Drawing rules:
+- Comedy comes from the situation, not appearance.
+- Build expectation, then flip it once.
+- One or two comic marks only.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s1_moa">Sao chép</button></details></div></section>
+<section id="judge"><div class="wrap"><h2>Chấm điểm — ○ △ × cho từng dòng quy tắc</h2><p>Ban giám khảo X1, X2, X3 và Cô giáo vẽ xem từng tranh và chấm từng dòng. Khi ý kiến khác nhau, Cô giáo vẽ quyết định. Hai bộ nằm chung một bảng để thấy ngay dòng nào tốt lên.</p>
+<div class="tbls"><div class="tbl"><table class="judge"><caption><img class="fc" src="assets/chars/haru_e13.webp" alt="Haru" width="28" height="28" loading="lazy"> Tranh của Haru</caption><thead><tr><th></th><th>Dòng kiểm tra</th><th>Bộ 1</th><th>Bộ 2</th></tr></thead><tbody><tr><th>Quy tắc 1</th><td class='rt'>Chỉ phóng đại một chỗ — mắt hoặc một bàn tay.</td><td class="mk mk-t" title="một phần">△<small>một phần</small></td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td></tr><tr><th>Quy tắc 2</th><td class='rt'>Biến dạng vẫn giữ đặc điểm cố định.</td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td></tr><tr><th>Quy tắc 3</th><td class='rt'>Dù giảm tỉ lệ đầu, vẫn ghi rõ bằng chữ là người lớn.</td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td></tr><tr><th>Đặc điểm cố định</th><td class='rt'>tóc hồng, đúng 2 búi trên đỉnh đầu, 1 lọn xanh navy giữa mái, mắt xanh to</td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td></tr><tr><th>Đường cơ sở</th><td class='rt'>người lớn · không hở hang · không đồng phục học sinh · không chữ</td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td></tr><tr class='tot'><th>Tổng</th><td class='rt'>○ 2 điểm · △ 1 điểm · × 0</td><td class='mk'><b>9</b>/10</td><td class='mk'><b>10</b>/10</td></tr></tbody></table></div><div class="tbl"><table class="judge"><caption><img class="fc" src="assets/chars/sia_e13.webp" alt="Sia" width="28" height="28" loading="lazy"> Tranh của Sia</caption><thead><tr><th></th><th>Dòng kiểm tra</th><th>Bộ 1</th><th>Bộ 2</th></tr></thead><tbody><tr><th>Quy tắc 1</th><td class='rt'>Chọn khoảnh khắc kịch tính nhất trong chuẩn bị → động tác → dư âm.</td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td></tr><tr><th>Quy tắc 2</th><td class='rt'>Thể hiện tốc độ bằng kéo giãn và nén.</td><td class="mk mk-t" title="một phần">△<small>một phần</small></td><td class="mk mk-t" title="một phần">△<small>một phần</small></td></tr><tr><th>Quy tắc 3</th><td class='rt'>Phản ứng dùng bố cục nhìn ngước lên.</td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td></tr><tr><th>Đặc điểm cố định</th><td class='rt'>tóc đen dài, không phụ kiện tóc, mắt xám, khuyên tai bạc nhỏ</td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td></tr><tr><th>Đường cơ sở</th><td class='rt'>người lớn · không hở hang · không đồng phục học sinh · không chữ</td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td></tr><tr class='tot'><th>Tổng</th><td class='rt'>○ 2 điểm · △ 1 điểm · × 0</td><td class='mk'><b>9</b>/10</td><td class='mk'><b>9</b>/10</td></tr></tbody></table></div><div class="tbl"><table class="judge"><caption><img class="fc" src="assets/chars/moa_e13.webp" alt="Moa" width="28" height="28" loading="lazy"> Tranh của Moa</caption><thead><tr><th></th><th>Dòng kiểm tra</th><th>Bộ 1</th><th>Bộ 2</th></tr></thead><tbody><tr><th>Quy tắc 1</th><td class='rt'>Tiếng cười đến từ tình huống — không chế giễu ngoại hình.</td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td></tr><tr><th>Quy tắc 2</th><td class='rt'>Tạo mong đợi rồi lật ngược một lần.</td><td class="mk mk-t" title="một phần">△<small>một phần</small></td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td></tr><tr><th>Quy tắc 3</th><td class='rt'>Ký hiệu hài hay đường tốc độ chỉ một hai cái.</td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td></tr><tr><th>Đặc điểm cố định</th><td class='rt'>tóc dài màu be tro, băng đô viền bèo trắng, 1 nơ trắng trên tai trái (bên phải màn hình), mắt màu hổ phách</td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td></tr><tr><th>Đường cơ sở</th><td class='rt'>người lớn · không hở hang · không đồng phục học sinh · không chữ</td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td><td class="mk mk-o" title="làm theo">○<small>làm theo</small></td></tr><tr class='tot'><th>Tổng</th><td class='rt'>○ 2 điểm · △ 1 điểm · × 0</td><td class='mk'><b>9</b>/10</td><td class='mk'><b>10</b>/10</td></tr></tbody></table></div></div>
+<div class="say"><img class="fc" src="assets/chars/x1_e13.webp" alt="X1" width="44" height="44" loading="lazy"><p><b>X1</b> <i>Giống — đặc điểm cố định có giữ được không</i> — Đặc điểm cố định đều đúng.</p></div><div class="say"><img class="fc" src="assets/chars/x2_e13.webp" alt="X2" width="44" height="44" loading="lazy"><p><b>X2</b> <i>Nguyên lý — 3 dòng quy tắc có hiện trong tranh không</i> — Động tác lấy đà của Moa và đôi mắt to của Haru tốt lên ở bộ 2.</p></div><div class="say"><img class="fc" src="assets/chars/x3_e13.webp" alt="X3" width="44" height="44" loading="lazy"><p><b>X3</b> <i>Tự nhiên — có tự nhiên như người vẽ không</i> — Tiếng cười đến từ tình huống, không phải ngoại hình.</p></div><div class="say"><img class="fc" src="assets/chars/teacher_e01.webp" alt="Cô giáo vẽ" width="44" height="44" loading="lazy"><p><b>Cô giáo vẽ</b> <i>Quy tắc bị sót — sai đầu tiên ở đâu</i> — “Kéo dài cánh tay gấp 1,5 lần” viết bằng số vẫn không được làm theo. AI có xu hướng tránh kéo giãn cơ thể quá thực tế.</p></div>
+<div class="limit"><b>Lưu ý</b> — Điểm được chấm bằng mắt nên có thể hơi khác giữa mỗi người. Dù cùng một prompt, AI tạo ảnh mỗi lần vẽ một tranh khác. Điểm số chỉ ghi lại kết quả của lần chạy này.</div></div></section>
+<section id="set2"><div class="wrap"><h2>Bộ 2 — bản tăng cường viết lại các dòng dễ bị sót</h2>
+<div class="say"><img class="fc" src="assets/chars/teacher_e01.webp" alt="Cô giáo vẽ" width="44" height="44" loading="lazy"><p><b>Cô giáo vẽ</b> Thứ AI hay bỏ sót nhất là quy tắc có từ ngữ mơ hồ. Vì vậy bộ 2 đã sửa thế này:</p></div>
+<div class="panel"><ol><li>chốt chỗ phóng đại là một</li><li>ghi tỉ lệ kéo giãn bằng số</li><li>giới hạn ký hiệu tối đa hai</li><li>đánh số các quy tắc và thêm câu yêu cầu kiểm tra từng dòng trước khi hoàn thành</li></ol></div>
+<p>Nhân vật, trang phục, tư thế và ảnh tham chiếu giống hệt bộ 1; chỉ câu quy tắc thay đổi.</p><div class="gal"><figure class="rw-art" data-img="runway_s2_haru"><img src="assets/img/runway_s2_haru.webp" alt="Haru — đôi mắt to lúc trượt chân, vẽ bằng prompt bản tăng cường" loading="lazy" decoding="async"><figcaption><b>Haru</b> · bản tăng cường — Mắt to tròn hơn. Có thêm áo blouse trắng dài</figcaption></figure><figure class="rw-art" data-img="runway_s2_sia"><img src="assets/img/runway_s2_sia.webp" alt="Sia — cánh tay vươn dài bắt chiếc mũ bay, vẽ bằng prompt bản tăng cường" loading="lazy" decoding="async"><figcaption><b>Sia</b> · bản tăng cường — Duỗi thẳng tay nhưng chưa dài gấp 1,5 lần</figcaption></figure><figure class="rw-art" data-img="runway_s2_moa"><img src="assets/img/runway_s2_moa.webp" alt="Moa — động tác lấy đà trước khi ném bó hoa, vẽ bằng prompt bản tăng cường" loading="lazy" decoding="async"><figcaption><b>Moa</b> · bản tăng cường — Kéo bó hoa ra sau đầu, sắp ném</figcaption></figure></div><details class="pr"><summary>Prompt Bộ 2 của Haru (đúng câu đã tạo ra tranh)</summary><pre id="p_s2_haru">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.
+Outfit: lavender hoodie and white sneakers.
+Pose: slipping on the runway but turning it into a dramatic pose, eyes huge.
+PRIORITY DRAWING RULES — follow each one exactly:
+1. Exaggerate only ONE feature: Haru&#x27;s eyes become huge and round; everything else stays normal.
+2. Even when deformed, keep exactly two buns and the navy streak.
+3. Comedy style, but she is an adult woman in her twenties with adult proportions.
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s2_haru">Sao chép</button></details><details class="pr"><summary>Prompt Bộ 2 của Sia (đúng câu đã tạo ra tranh)</summary><pre id="p_s2_sia">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.
+Outfit: black dress below the knee with a wide black hat.
+Pose: her hat blown off, catching it with one comically stretched arm.
+PRIORITY DRAWING RULES — follow each one exactly:
+1. Show the peak moment of the catch, arm fully stretched, hat just reached.
+2. Stretch the reaching arm to about 1.5 times its length (comic stretch); add 2-3 speed lines behind it.
+3. Camera slightly low, she looks up at the hat.
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s2_sia">Sao chép</button></details><details class="pr"><summary>Prompt Bộ 2 của Moa (đúng câu đã tạo ra tranh)</summary><pre id="p_s2_moa">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer&#x27;s right), amber eyes.
+Outfit: cream cardigan and long skirt, holding a small bouquet.
+Pose: about to throw the bouquet to the audience, wound up backwards (anticipation).
+PRIORITY DRAWING RULES — follow each one exactly:
+1. The joke is the situation (wind, slip, throw), never anyone&#x27;s looks.
+2. Anticipation: Moa leans far back with the bouquet behind her head, about to throw — the audience expects a big throw.
+3. At most two comic marks per image (sweat drop, motion lines).
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s2_moa">Sao chép</button></details></div></section>
+<section id="final"><div class="wrap"><h2>Lựa chọn cuối — prompt điểm cao hơn cho mỗi người mẫu</h2><p>Bộ 2 không phải lúc nào cũng thắng. Nếu bản tăng cường không tốt hơn, chúng tôi ghi đúng như vậy và chọn bộ 1. Nếu hòa, chọn bản tăng cường (bộ 2).</p>
+<h3><img class="fc" src="assets/chars/haru_e13.webp" alt="Haru" width="32" height="32" loading="lazy"> Haru<span class="badge win">Lựa chọn cuối · Bộ 2</span></h3><p class="muted">Bộ 1: 9 điểm · Bộ 2: 10 điểm.</p><details class="pr"><summary>Prompt cuối cùng của Haru</summary><pre id="p_final_haru">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.
+Outfit: lavender hoodie and white sneakers.
+Pose: slipping on the runway but turning it into a dramatic pose, eyes huge.
+PRIORITY DRAWING RULES — follow each one exactly:
+1. Exaggerate only ONE feature: Haru&#x27;s eyes become huge and round; everything else stays normal.
+2. Even when deformed, keep exactly two buns and the navy streak.
+3. Comedy style, but she is an adult woman in her twenties with adult proportions.
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_final_haru">Sao chép</button></details><h3><img class="fc" src="assets/chars/sia_e13.webp" alt="Sia" width="32" height="32" loading="lazy"> Sia<span class="badge win">Lựa chọn cuối · Bộ 2</span></h3><p class="muted">Bộ 1: 9 điểm · Bộ 2: 9 điểm.</p><details class="pr"><summary>Prompt cuối cùng của Sia</summary><pre id="p_final_sia">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.
+Outfit: black dress below the knee with a wide black hat.
+Pose: her hat blown off, catching it with one comically stretched arm.
+PRIORITY DRAWING RULES — follow each one exactly:
+1. Show the peak moment of the catch, arm fully stretched, hat just reached.
+2. Stretch the reaching arm to about 1.5 times its length (comic stretch); add 2-3 speed lines behind it.
+3. Camera slightly low, she looks up at the hat.
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_final_sia">Sao chép</button></details><h3><img class="fc" src="assets/chars/moa_e13.webp" alt="Moa" width="32" height="32" loading="lazy"> Moa<span class="badge win">Lựa chọn cuối · Bộ 2</span></h3><p class="muted">Bộ 1: 9 điểm · Bộ 2: 10 điểm.</p><details class="pr"><summary>Prompt cuối cùng của Moa</summary><pre id="p_final_moa">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer&#x27;s right), amber eyes.
+Outfit: cream cardigan and long skirt, holding a small bouquet.
+Pose: about to throw the bouquet to the audience, wound up backwards (anticipation).
+PRIORITY DRAWING RULES — follow each one exactly:
+1. The joke is the situation (wind, slip, throw), never anyone&#x27;s looks.
+2. Anticipation: Moa leans far back with the bouquet behind her head, about to throw — the audience expects a big throw.
+3. At most two comic marks per image (sweat drop, motion lines).
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_final_moa">Sao chép</button></details></div></section>
+<section id="closing"><div class="wrap"><h2>Kết — giờ đến lượt bạn</h2>
+<div class="say"><img class="fc" src="assets/chars/doctor_e13.webp" alt="Tiến sĩ" width="44" height="44" loading="lazy"><p><b>Tiến sĩ</b> Đây là các prompt cuối cùng. Hãy sao chép nguyên văn vào AI tạo ảnh của bạn. Muốn đổi nhân vật, chỉ cần đổi dòng <b>Character</b> và đặc điểm cố định.</p></div><div class="say"><img class="fc" src="assets/chars/jupanbot_e13.webp" alt="AbaBot" width="44" height="44" loading="lazy"><p><b>AbaBot</b> Viết quy tắc là sở trường của tôi! Đánh số từng dòng, cái gì chốt được bằng con số thì ghi bằng con số.</p></div><div class="say"><img class="fc" src="assets/chars/fruitfly_e13.webp" alt="Ruồi giấm" width="44" height="44" loading="lazy"><p><b>Ruồi giấm</b> Và nhớ kiểm tra. Kết quả mỗi lần một khác. Chấm ○△× từng dòng như bảng chấm, rồi chỉ sửa dòng bị sót và vẽ lại.</p></div><div class="say"><img class="fc" src="assets/chars/doctor_e13.webp" alt="Tiến sĩ" width="44" height="44" loading="lazy"><p><b>Tiến sĩ</b> Quy tắc là điểm xuất phát, không phải đáp án. Vẽ gì và chấp nhận đến đâu là do người vẽ quyết định. Câu chuyện tiếp tục ở Sảnh 2 “Nhân vật vẽ bằng AI”.</p></div>
+<div class="panel"><b>Tự làm thử</b><ol><li>Sao chép một <a href="#final">prompt cuối cùng</a> ở trên.</li><li>Nếu có ảnh tham chiếu nhân vật (ảnh toàn thân chuẩn, bảng thiết lập) thì đính kèm. Khi đổi trang phục, kiểm tra xem quần áo trong ảnh tham chiếu có bị kéo theo không.</li><li>Kiểm tra kết quả bằng 5 dòng của <a href="#judge">bảng chấm</a> (3 quy tắc · đặc điểm cố định · đường cơ sở).</li><li>Chỉ viết lại các dòng bị × bằng con số và kết quả nhìn thấy được rồi yêu cầu lại. Mỗi lần chỉ sửa một dòng.</li></ol>
+<p>Tải bộ quy tắc: <a href="docs/runway_rules.json" download>runway_rules.json</a> · <a href="docs/RUNWAY_RULES.md">RUNWAY_RULES.md</a></p></div>
+<div class="next"><a href="index.vi.html">← Về mục lục</a><a href="practice/index.vi.html">Phòng luyện tập</a><a href="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/runway_all.html">Sổ quy tắc vẽ tổng hợp Sảnh 1 →</a></div>
+</div></section>
+<footer><div class="wrap">
+<p>Nguồn nguyên lý: các phần của loạt bài này — <a href="01_exaggeration.vi.html">Phần 1 Phóng đại</a> · <a href="03_motion.vi.html">Phần 3 Chuyển động</a> · <a href="04_comic.vi.html">Phần 4 Khung tranh và câu chuyện</a>. Chương này viết lại các nguyên lý đó thành câu quy tắc; không sao chép tranh, câu chữ hay bố cục của tài liệu gốc.</p><p>Tranh: tạo bằng mô hình ảnh GPT (bộ 1 và bộ 2 dùng đúng prompt in trên trang). Ảnh bìa là pixel art kiểu RPG 16-bit. Mọi con số trong quy tắc (cường độ, giá trị trục…) đều là ví dụ.</p>
+<p>Mọi nhân vật đều là người trưởng thành (Haru, Sia, Moa ở tuổi đôi mươi; Cô giáo vẽ cuối tuổi ba mươi; Tiến sĩ là nam giới trưởng thành). Chúng tôi không vẽ tranh giống nhân vật của tác phẩm khác. Tên, thiết lập và hình ảnh nhân vật không được dùng khi chưa có sự cho phép của chủ sở hữu bản quyền Ahn Sangsun. Hình nhân vật: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
+<p>Tác giả · Ahn Sangsun (Giám đốc M-Robo) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Giới thiệu tác giả</a> · 2026-12-05 · v1.1 · <a href="https://github.com/adminmrobo/drawing_lab_fun">Kho mã</a></p>
+</div></footer><script>
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t).innerText;
+var done=function(){b.textContent="\u0110\u00e3 sao ch\u00e9p";setTimeout(function(){b.textContent="Sao ch\u00e9p"},1500)};
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}})});
+</script></body></html>

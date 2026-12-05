@@ -8,7 +8,8 @@ python3 build/runway.py
 페이지에 실린 프롬프트 = 그림을 실제로 만든 프롬프트(docs/runway_jobs.jsonl)와 같은 함수에서 나온다.
 build.py 로 목차를 다시 만들었다면 이 스크립트를 한 번 더 돌린다.
 """
-import html, json, os, re
+import html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, "build", "runway_series.json"), encoding="utf-8"))
@@ -22,25 +23,8 @@ VERSION = D.get("version", "1.0")
 DATE = D.get("date", "2026-12-05")
 
 
-def face(k, size=56):
-    f = FACE.get(k, f"{k}_e13")
-    return f'<img class="fc" src="assets/chars/{f}.webp" alt="{E(NAME[k])}" width="{size}" height="{size}" loading="lazy">'
-
-
-def say(k, text):
-    return f'<div class="say">{face(k, 44)}<p><b>{E(NAME[k])}</b> {text}</p></div>'
-
-
 def has_img(key):
     return os.path.exists(os.path.join(ROOT, "assets", "img", key + ".webp"))
-
-
-def art(key, alt, ar="2/3", cap=None):
-    c = f"<figcaption>{cap}</figcaption>" if cap else ""
-    if has_img(key):
-        return f'<figure class="rw-art" data-img="{key}"><img src="assets/img/{key}.webp" alt="{E(alt)}" loading="lazy" decoding="async">{c}</figure>'
-    return (f'<figure class="rw-art" data-img="{key}"><div class="ph" style="aspect-ratio:{ar}" role="img" aria-label="{E(alt)}">'
-            f'<b>그림 준비 중</b><span>{E(key)}</span></div>{c}</figure>')
 
 
 # ───────────────────────── 프롬프트 (그림 요청문과 페이지가 같은 함수를 쓴다)
@@ -97,8 +81,7 @@ def jobs():
 
 # ───────────────────────── 심사
 def marks(st, m):
-    j = (S_J := D.get("judging", {})).get(st, {}).get(m)
-    return j
+    return D.get("judging", {}).get(st, {}).get(m)
 
 
 def score(st, m):
@@ -109,33 +92,6 @@ def score(st, m):
     if any(v not in MARK for v in vals):
         return None
     return sum(MARK[v][2] for v in vals)
-
-
-def cell(v):
-    if v in MARK:
-        s, w, _ = MARK[v]
-        return f'<td class="mk mk-{ {"o": "o", "~": "t", "x": "x"}[v]}" title="{w}">{s}<small>{w}</small></td>'
-    return '<td class="mk mk-w" title="심사 대기">—</td>'
-
-
-def judge_table(m):
-    rows = []
-    labels = [f"규칙 {i + 1}" for i in range(3)] + ["고정값", "기준선"]
-    texts = [r[0] for r in D["rules"][m]] + [D["chars"][m][1], "성인 · 노출 없음 · 교복 없음 · 글자 없음"]
-    for i, (lab, tx) in enumerate(zip(labels, texts)):
-        c = []
-        for st in ("s1", "s2"):
-            j = marks(st, m) or {}
-            v = (j.get("rules", [None] * 3) + [j.get("fixed"), j.get("base")])[i] if j else None
-            c.append(cell(v))
-        rows.append(f"<tr><th>{lab}</th><td class='rt'>{E(tx)}</td>{''.join(c)}</tr>")
-    tot = []
-    for st in ("s1", "s2"):
-        sc = score(st, m)
-        tot.append(f"<td class='mk'><b>{sc}</b>/10</td>" if sc is not None else "<td class='mk mk-w'>채점 대기</td>")
-    rows.append(f"<tr class='tot'><th>합계</th><td class='rt'>○ 2점 · △ 1점 · × 0점</td>{''.join(tot)}</tr>")
-    return (f'<div class="tbl"><table class="judge"><caption>{face(m, 28)} {NAME[m]}의 그림</caption>'
-            f'<thead><tr><th></th><th>점검 줄</th><th>1세트</th><th>2세트</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
 def final_of(m):
@@ -190,6 +146,7 @@ tr.tot th,tr.tot td{border-top:2px solid var(--rule);font-weight:700}
 .badge.wait{color:var(--muted);border-color:var(--rule)}.badge.win{color:#fff;background:var(--teal);border-color:var(--teal)}
 .limit{border-left:4px solid var(--orange);background:#fdf1e6;padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
 .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.next a{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;text-decoration:none}
+html:lang(zh) body,html:lang(ja) body{word-break:normal;line-break:strict}body{overflow-wrap:anywhere}
 footer{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:14px;color:var(--muted)}
 """
 
@@ -200,123 +157,217 @@ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})
 """
 
 
-def prompt_box(pid, title, text):
+
+from runway_ui import LANGS, LANG_LABEL, NAMES, U, BASE, FIXED
+TRS = {}
+_tp = os.path.join(ROOT, "build", "runway_i18n.json")
+if os.path.exists(_tp):
+    TRS = json.load(open(_tp, encoding="utf-8"))
+
+
+class Page:
+    def __init__(self, lang):
+        self.l = lang
+        self.u = U[lang]
+        self.n = NAMES[lang]
+        self.c = TRS.get(lang, {}) if lang != "ko" else {}
+
+    def t(self, k, **kw):
+        base = dict(self.n)
+        base.update(short=self.short(), theme=self.C("theme", D["theme"]), stage=self.C("stage", D["stage"]))
+        base.update(kw)
+        return self.u[k].format(**base)
+
+    def C(self, k, ko):
+        v = self.c.get(k)
+        return v if v else ko
+
+    def short(self):
+        return self.C("short", D["short"])
+
+    def rule(self, m, i):
+        r = (self.c.get("rules") or {}).get(m)
+        return r[i] if r else D["rules"][m][i][0]
+
+    def outfit(self, m):
+        return (self.c.get("outfit") or {}).get(m) or D["outfit_ko"][m]
+
+    def part_name(self, i):
+        p = self.c.get("parts")
+        return p[i] if p else D["parts"][i][1]
+
+    def href(self, f):
+        if self.l == "ko":
+            return f
+        b, ext = os.path.splitext(f)
+        alt = f"{b}.{self.l}{ext}"
+        return alt if os.path.exists(os.path.join(ROOT, alt)) else f
+
+    def fname(self):
+        return "runway.html" if self.l == "ko" else f"runway.{self.l}.html"
+
+
+def face(P, k, size=56):
+    f = FACE.get(k, f"{k}_e13")
+    return f'<img class="fc" src="assets/chars/{f}.webp" alt="{E(P.n[k])}" width="{size}" height="{size}" loading="lazy">'
+
+
+def say(P, k, text):
+    return f'<div class="say">{face(P, k, 44)}<p><b>{E(P.n[k])}</b> {text}</p></div>'
+
+
+def art(P, key, alt, ar="2/3", cap=None):
+    c = f"<figcaption>{cap}</figcaption>" if cap else ""
+    if has_img(key):
+        return f'<figure class="rw-art" data-img="{key}"><img src="assets/img/{key}.webp" alt="{E(alt)}" loading="lazy" decoding="async">{c}</figure>'
+    return (f'<figure class="rw-art" data-img="{key}"><div class="ph" style="aspect-ratio:{ar}" role="img" aria-label="{E(alt)}">'
+            f'<b>{E(P.u["ph"])}</b><span>{E(key)}</span></div>{c}</figure>')
+
+
+def cell(P, v):
+    if v in MARK:
+        s = MARK[v][0]
+        w = P.u[{"o": "m_o", "~": "m_t", "x": "m_x"}[v]]
+        cls = {"o": "o", "~": "t", "x": "x"}[v]
+        return f'<td class="mk mk-{cls}" title="{E(w)}">{s}<small>{E(w)}</small></td>'
+    return f'<td class="mk mk-w" title="{E(P.u["wait"])}">—</td>'
+
+
+def judge_table(P, m):
+    rows = []
+    labels = [P.t("rule_n", n=i + 1) for i in range(3)] + [P.u["fixed"], P.u["base_h"].split(" — ")[0]]
+    fx = D["chars"][m][1] if P.l == "ko" else FIXED[P.l][m]
+    texts = [P.rule(m, i) for i in range(3)] + [fx, P.u["base_txt"]]
+    for i, (lab, tx) in enumerate(zip(labels, texts)):
+        c = []
+        for st in ("s1", "s2"):
+            j = marks(st, m) or {}
+            v = (j.get("rules", [None] * 3) + [j.get("fixed"), j.get("base")])[i] if j else None
+            c.append(cell(P, v))
+        rows.append(f"<tr><th>{E(lab)}</th><td class='rt'>{E(tx)}</td>{''.join(c)}</tr>")
+    tot = []
+    for st in ("s1", "s2"):
+        sc = score(st, m)
+        tot.append(f"<td class='mk'><b>{sc}</b>/10</td>" if sc is not None else f"<td class='mk mk-w'>{E(P.u['wait_score'])}</td>")
+    rows.append(f"<tr class='tot'><th>{E(P.u['total'])}</th><td class='rt'>{E(P.u['scoring'])}</td>{''.join(tot)}</tr>")
+    return (f'<div class="tbl"><table class="judge"><caption>{face(P, m, 28)} {E(P.t("tbl_cap", name=P.n[m]))}</caption>'
+            f'<thead><tr><th></th><th>{E(P.u["col_line"])}</th><th>{E(P.u["set1"])}</th><th>{E(P.u["set2"])}</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def prompt_box(P, pid, title, text):
     return (f'<details class="pr"><summary>{E(title)}</summary><pre id="{pid}">{E(text)}</pre>'
-            f'<button class="cp" type="button" data-t="{pid}">복사</button></details>')
+            f'<button class="cp" type="button" data-t="{pid}">{E(P.u["copy"])}</button></details>')
 
 
-def build_page():
+def lang_menu(P):
+    items = []
+    for l in LANGS:
+        f = "runway.html" if l == "ko" else f"runway.{l}.html"
+        cur = ' aria-current="true" style="font-weight:700"' if l == P.l else ""
+        items.append(f'<a href="{f}" hreflang="{l}"{cur}>{LANG_LABEL[l]}</a>')
+    return '<span class="lm">' + " ".join(items) + "</span>"
+
+
+def build_page(lang="ko"):
+    P = Page(lang)
     S = D
-    part_links = " · ".join(f'<a href="{f}">{E(n)}</a>' for f, n in S["parts"])
+    N = P.n
+    part_links = " · ".join(f'<a href="{P.href(f)}">{E(P.part_name(i))}</a>' for i, (f, _) in enumerate(S["parts"]))
     o = []
     o.append(f"""<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>런웨이 — AI에게 건네는 드로잉 규칙 · {E(S['short'])}</title>
-<meta name="description" content="{E(S['short'])}에서 배운 원리를 하루·시아·모아가 규칙 카드로 AI에게 건네고, 두 번 그려 심사한 뒤 최종 프롬프트를 독자에게 넘깁니다.">
-<meta property="og:title" content="런웨이 — AI에게 건네는 드로잉 규칙 · {E(S['short'])}">
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(P.u['title'])} · {E(P.short())}</title>
+<meta name="description" content="{E(P.t('desc'))}">
+<meta property="og:title" content="{E(P.u['title'])} · {E(P.short())}">
 <meta property="og:image" content="assets/img/runway_cover.webp">
-<style>{CSS}</style></head><body>
-<nav class="rw"><div class="in"><a class="brand" href="index.html">← 목차</a><a href="#summary">세 줄 요약</a><a href="#cards">규칙 카드</a><a href="#set1">1세트</a><a href="#judge">심사</a><a href="#set2">2세트</a><a href="#final">최종 선정</a><a href="#closing">여러분 차례</a></div></nav>
-<div class="cover">{art('runway_cover', '런웨이 표지 — 세 모델이 규칙 카드를 들고 걷고, 작화선생과 평가단이 심사석에 앉아 있다', '16/9')}</div>
-<header class="hero"><div class="wrap"><span class="kicker">1관 · 규칙으로 그리는 캐릭터 · 마지막 장</span>
-<h1>런웨이 — AI에게 건네는 드로잉 규칙</h1>
-<p class="lead">{E(S['short'])}에서 배운 원리({E(S['theme'])})를 하루·시아·모아가 <b>규칙 카드</b>로 묶어 그림 생성 AI에게 건넵니다. AI가 규칙을 정말 따르는지 두 번 그려 보고, 평가단과 작화선생이 심사한 뒤, 최종 프롬프트를 여러분께 넘깁니다.</p>
-<p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · {DATE} · v{VERSION}</p></div></header>""")
+{''.join(f'<link rel="alternate" hreflang="{l}" href="{"runway.html" if l == "ko" else f"runway.{l}.html"}">' for l in LANGS)}
+<style>{CSS}.lm{{margin-left:auto;display:flex;gap:8px;font-size:13px}}</style></head><body>
+<nav class="rw"><div class="in"><a class="brand" href="{P.href('index.html')}">{E(P.u['nav_toc'])}</a><a href="#summary">{E(P.u['nav_sum'])}</a><a href="#cards">{E(P.u['nav_cards'])}</a><a href="#set1">{E(P.u['nav_s1'])}</a><a href="#judge">{E(P.u['nav_judge'])}</a><a href="#set2">{E(P.u['nav_s2'])}</a><a href="#final">{E(P.u['nav_final'])}</a><a href="#closing">{E(P.u['nav_close'])}</a>{lang_menu(P)}</div></nav>
+<div class="cover">{art(P, 'runway_cover', P.t('cover_alt'), '16/9')}</div>
+<header class="hero"><div class="wrap"><span class="kicker">{E(P.u['kicker'])}</span>
+<h1>{E(P.u['title'])}</h1>
+<p class="lead">{P.t('lead', short=E(P.short()), theme=E(P.C('theme', S['theme'])))}</p>
+<p class="byline">{E(P.u['by'])} · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">{E(P.u['about'])}</a> · {DATE} · v{VERSION}</p></div></header>""")
 
-    o.append(f"""<section id="summary"><div class="wrap"><div class="three"><h2>처음 오신 분께 — 세 줄 요약</h2><ul>
-<li><b>무엇을</b> — 이 편의 원리를 규칙 9줄(모델마다 3줄)로 줄이고, 그 규칙만 들고 AI에게 그림을 맡깁니다.</li>
-<li><b>왜 알아야 하나</b> — 규칙을 알아도 AI에게 흐릿하게 말하면 AI는 놓칩니다. 어느 줄을 놓치는지 직접 확인해야 고칠 수 있습니다.</li>
-<li><b>어디에 쓰나</b> — 마지막에 나오는 최종 프롬프트를 복사해 내 그림 생성 AI에 넣고, 심사표로 결과를 점검합니다.</li></ul>
-<p class="gloss"><b>낱말 풀이</b> — <b>규칙 카드</b>: 모델 한 명이 맡은 규칙 3줄 · <b>1세트</b>: 규칙을 그대로 건넨 그림 · <b>2세트(보강판)</b>: 놓치기 쉬운 줄을 숫자와 결과로 고쳐 쓴 그림 · <b>고정값</b>: 인물을 알아보게 하는 바뀌지 않는 특징(하루의 번 2개 등) · <b>기준선</b>: 모든 그림에 붙는 안전 규칙 · <b>○ △ ×</b>: 따름 · 일부 · 무시</p></div></div></section>""")
+    o.append(f"""<section id="summary"><div class="wrap"><div class="three"><h2>{E(P.u['sum_h'])}</h2><ul>
+<li>{P.u['sum1']}</li><li>{P.u['sum2']}</li><li>{P.u['sum3']}</li></ul>
+<p class="gloss">{P.t('gloss')}</p></div></div></section>""")
 
-    o.append(f"""<section id="stage"><div class="wrap"><h2>오늘의 무대 — {E(S['stage'])}</h2>
-{say('doctor', f"오늘은 「{E(S['short'])}」에서 배운 규칙을 런웨이에 올립니다. 세 사람이 모델이 되어, 자기 규칙 카드를 AI에게 직접 건넵니다.")}
-{say('haru', "저는 <b>형태</b> 카드예요. 구조와 비율, 어디에 무엇이 놓이는지를 맡았어요.")}
-{say('sia', "저는 <b>표현</b> 카드. 빛과 감정, 움직임이에요.")}
-{say('moa', "저는 <b>마감</b> 카드예요. 소재와 디테일, 마지막 점검까지요.")}
-{say('teacher', "심사는 X1·X2·X3와 제가 맡습니다. 규칙 줄마다 따랐는지(○), 일부만 따랐는지(△), 무시했는지(×)만 봅니다.")}
-{say('jupanbot', "규칙을 줬으니 AI는 다 따르겠죠! 계산 끝!")}
-{say('fruitfly', "그건 그려 봐야 알지. 두 번 그려 보자 — 규칙 그대로 한 번, 놓친 곳을 고쳐서 한 번.")}
+    o.append(f"""<section id="stage"><div class="wrap"><h2>{E(P.t('stage_h'))}</h2>
+{say(P, 'doctor', P.t('d_doc', short=E(P.short())))}
+{say(P, 'haru', P.u['d_haru'])}{say(P, 'sia', P.u['d_sia'])}{say(P, 'moa', P.u['d_moa'])}
+{say(P, 'teacher', P.u['d_teacher'])}{say(P, 'jupanbot', P.u['d_jup'])}{say(P, 'fruitfly', P.u['d_fly'])}
 </div></section>""")
 
     cards = []
     for m in MODELS:
-        role, sub = S["role"][m]
-        lis = "".join(f'<li>{E(r[0])}<span class="en">{E(r[1])}</span></li>' for r in S["rules"][m])
-        cards.append(f"""<article class="rcard {m}"><header>{face(m)}<div><b>{NAME[m]} · {role} 카드</b><small>{E(sub)} · 의상: {E(S['outfit_ko'][m])}</small></div></header>
-<ol>{lis}</ol><p class="src">고정값: {E(S['chars'][m][1])}</p></article>""")
-    o.append(f"""<section id="cards"><div class="wrap"><h2>규칙 카드 — 세 모델이 AI에게 건넨 9줄</h2>
-<p>한 사람의 그림에는 그 사람의 카드 3줄과 고정값, 그리고 모든 그림에 붙는 기준선이 함께 들어갑니다. 원리를 다시 보려면: {part_links}</p>
+        fx = S["chars"][m][1] if lang == "ko" else FIXED[lang][m]
+        lis = "".join(f'<li>{E(P.rule(m, i))}<span class="en">{E(r[1])}</span></li>' for i, r in enumerate(S["rules"][m]))
+        cards.append(f"""<article class="rcard {m}"><header>{face(P, m)}<div><b>{E(P.t('card', name=N[m], role=P.u['role_' + m]))}</b><small>{E(P.u['sub_' + m])} · {E(P.u['outfit'])}: {E(P.outfit(m))}</small></div></header>
+<ol>{lis}</ol><p class="src">{E(P.u['fixed'])}: {E(fx)}</p></article>""")
+    bl = [b[0] for b in S["baseline"]] if lang == "ko" else BASE[lang]
+    o.append(f"""<section id="cards"><div class="wrap"><h2>{E(P.u['cards_h'])}</h2>
+<p>{P.t('cards_p', parts=part_links)}</p>
 <div class="cards">{''.join(cards)}</div>
-<div class="panel"><b>기준선 — 모든 그림 요청 끝에 붙는 4줄</b><ol>{''.join(f'<li>{E(b[0])}</li>' for b in S['baseline'])}</ol></div></div></section>""")
+<div class="panel"><b>{E(P.u['base_h'])}</b><ol>{''.join(f'<li>{E(b)}</li>' for b in bl)}</ol></div></div></section>""")
 
     def gallery(st):
         figs = []
         for m in MODELS:
-            act = (S.get("actual") or {}).get(f"{st}_{m}")
-            cap = f"<b>{NAME[m]}</b> · {'규칙 그대로' if st == 's1' else '보강판'}" + (f" — {E(act)}" if act else "")
-            figs.append(art(f"runway_{st}_{m}", f"{NAME[m]} — {S['outfit_ko'][m]}, {'규칙 그대로' if st == 's1' else '보강판'} 프롬프트로 그린 그림", "2/3", cap))
+            act = (P.c.get("actual") or {}).get(f"{st}_{m}") if lang != "ko" else (S.get("actual") or {}).get(f"{st}_{m}")
+            sname = P.u["set_" + st]
+            cap = f"<b>{E(N[m])}</b> · {E(sname)}" + (f" — {E(act)}" if act else "")
+            figs.append(art(P, f"runway_{st}_{m}", P.t("img_alt", name=N[m], outfit=P.outfit(m), set=sname), "2/3", cap))
         return f'<div class="gal">{"".join(figs)}</div>'
 
     def prompts(st):
-        return "".join(prompt_box(f"p_{st}_{m}", f"{NAME[m]}의 {'1세트' if st == 's1' else '2세트'} 프롬프트 (실제로 그림을 만든 문장)", prompt(m, st)) for m in MODELS)
+        return "".join(prompt_box(P, f"p_{st}_{m}", P.t("p_title", name=N[m], set=P.u["set" + st[1]]), prompt(m, st)) for m in MODELS)
 
-    o.append(f"""<section id="set1"><div class="wrap"><h2>1세트 — 규칙 그대로 건네기</h2>
-<p>규칙 카드의 영어 문장을 손대지 않고 그대로 넣었습니다. 첨부한 참고 그림은 인물마다 기준 전신과 설정 시트 두 장입니다.</p>
+    o.append(f"""<section id="set1"><div class="wrap"><h2>{E(P.u['s1_h'])}</h2><p>{E(P.u['s1_p'])}</p>
 {gallery('s1')}{prompts('s1')}</div></section>""")
 
-    J = S.get("comments") or {}
-    def cm(k, role):
-        t = J.get(k)
-        return say(k, f"<i>{E(role)}</i> — " + (E(t) if t else "그림이 들어오면 심사평을 씁니다."))
-    o.append(f"""<section id="judge"><div class="wrap"><h2>심사 — 규칙 줄마다 ○ △ ×</h2>
-<p>평가단 X1·X2·X3와 작화선생이 한 장씩 보고 줄마다 판정합니다. 의견이 갈리면 작화선생이 정합니다. 두 세트를 같은 표에 놓아 어느 줄이 나아졌는지 바로 보이게 했습니다.</p>
-<div class="tbls">{''.join(judge_table(m) for m in MODELS)}</div>
-{cm('x1', '닮음 — 고정값이 지켜졌나')}{cm('x2', '원리 — 규칙 3줄이 그림에 보이나')}{cm('x3', '자연스러움 — 사람이 그린 듯 어색하지 않나')}{cm('teacher', '놓친 규칙 — 어디서 처음 틀렸나')}
-<div class="limit"><b>주의할 점</b> — 판정은 눈으로 보고 매긴 것이라 보는 사람마다 조금씩 다를 수 있습니다. 같은 프롬프트라도 그림 생성 AI는 매번 다른 그림을 내놓습니다. 점수는 '이 한 번의 결과'에 대한 기록입니다.</div></div></section>""")
+    cmts = (S.get("comments") or {}) if lang == "ko" else (P.c.get("comments") or {})
 
-    weak = "".join(f"<li>{E(w)}</li>" for w in S["weak"])
-    o.append(f"""<section id="set2"><div class="wrap"><h2>2세트 — 놓치기 쉬운 줄을 고쳐 쓴 보강판</h2>
-{say('teacher', "AI가 자주 놓치는 건 낱말이 흐릿한 규칙이에요. 그래서 2세트는 이렇게 고쳤습니다.")}
-<div class="panel"><ol>{weak}<li>규칙에 번호를 붙이고, 끝내기 전에 한 줄씩 확인하라는 문장을 붙였다</li></ol></div>
-<p>인물·의상·자세·참고 그림은 1세트와 똑같고, 규칙 문장만 바꿨습니다.</p>
-{gallery('s2')}{prompts('s2')}</div></section>""")
+    def cm(k, role):
+        t = cmts.get(k)
+        return say(P, k, f"<i>{E(P.u[role])}</i> — " + (E(t) if t else E(P.u["no_comment"])))
+    o.append(f"""<section id="judge"><div class="wrap"><h2>{E(P.u['judge_h'])}</h2><p>{E(P.t('judge_p'))}</p>
+<div class="tbls">{''.join(judge_table(P, m) for m in MODELS)}</div>
+{cm('x1', 'j_x1')}{cm('x2', 'j_x2')}{cm('x3', 'j_x3')}{cm('teacher', 'j_teacher')}
+<div class="limit">{P.u['limit']}</div></div></section>""")
+
+    weak = P.c.get("weak") or S["weak"]
+    o.append(f"""<section id="set2"><div class="wrap"><h2>{E(P.u['s2_h'])}</h2>
+{say(P, 'teacher', E(P.u['s2_teacher']))}
+<div class="panel"><ol>{''.join(f'<li>{E(w)}</li>' for w in weak)}<li>{E(P.u['s2_last'])}</li></ol></div>
+<p>{E(P.u['s2_p'])}</p>{gallery('s2')}{prompts('s2')}</div></section>""")
 
     fin = []
     for m in MODELS:
         f = final_of(m)
         st = f or "s2"
-        badge = (f'<span class="badge win">최종 선정 · {"1세트" if f == "s1" else "2세트"}</span>' if f
-                 else '<span class="badge wait">후보 · 심사 대기</span>')
+        badge = (f'<span class="badge win">{E(P.t("badge_win", set=P.u["set" + f[1]]))}</span>' if f
+                 else f'<span class="badge wait">{E(P.u["badge_wait"])}</span>')
         sc1, sc2 = score("s1", m), score("s2", m)
-        why = (f"1세트 {sc1}점 · 2세트 {sc2}점." if sc1 is not None and sc2 is not None
-               else "그림이 들어오면 두 세트의 합계를 비교해 높은 쪽을 고릅니다. 같으면 보강판(2세트)을 고릅니다. 그때까지는 보강판을 후보로 둡니다.")
-        fin.append(f'<h3>{face(m, 32)} {NAME[m]}{badge}</h3><p class="muted">{E(why)}</p>' +
-                   prompt_box(f"p_final_{m}", f"{NAME[m]}의 최종 프롬프트", prompt(m, st)))
-    o.append(f"""<section id="final"><div class="wrap"><h2>최종 선정 — 모델마다 점수가 높은 프롬프트</h2>
-<p>2세트가 늘 이기는 것은 아닙니다. 보강판이 나아지지 않았으면 그대로 적고 1세트를 고릅니다.</p>
+        why = P.t("why_scores", a=sc1, b=sc2) if sc1 is not None and sc2 is not None else P.u["why_wait"]
+        fin.append(f'<h3>{face(P, m, 32)} {E(N[m])}{badge}</h3><p class="muted">{E(why)}</p>' +
+                   prompt_box(P, f"p_final_{m}", P.t("p_final", name=N[m]), prompt(m, st)))
+    o.append(f"""<section id="final"><div class="wrap"><h2>{E(P.u['final_h'])}</h2><p>{E(P.u['final_p'])}</p>
 {''.join(fin)}</div></section>""")
 
-    o.append(f"""<section id="closing"><div class="wrap"><h2>클로징 — 이제 여러분 차례</h2>
-{say('doctor', "최종 선정된 프롬프트입니다. 그대로 복사해서 여러분의 그림 생성 AI에 넣어 보세요. 인물을 바꾸고 싶으면 <b>Character</b> 줄과 고정값만 바꾸면 됩니다.")}
-{say('jupanbot', "규칙 적기는 제 특기예요! 줄마다 번호를 붙이고, 숫자로 못 박을 수 있는 건 숫자로 적으세요.")}
-{say('fruitfly', "그리고 꼭 확인해. 결과는 매번 달라. 심사표처럼 줄마다 ○△×를 매기고, 놓친 줄만 고쳐서 다시 그리면 돼.")}
-{say('doctor', "규칙은 출발점이지 정답이 아닙니다. 무엇을 그릴지, 어디까지 받아들일지는 그리는 사람이 정합니다. 그 이야기는 2관 「AI로 그리는 캐릭터」에서 이어집니다.")}
-<div class="panel"><b>직접 해 보는 순서</b><ol>
-<li>위 <a href="#final">최종 프롬프트</a> 하나를 복사합니다.</li>
-<li>인물의 참고 그림(기준 전신·설정 시트)이 있으면 함께 붙입니다.</li>
-<li>나온 그림을 <a href="#judge">심사표</a>의 5줄(규칙 3줄 · 고정값 · 기준선)로 점검합니다.</li>
-<li>×가 나온 줄만 숫자와 결과로 고쳐 다시 요청합니다. 한 번에 한 줄만 고칩니다.</li></ol>
-<p>규칙 묶음 내려받기: <a href="docs/runway_rules.json" download>runway_rules.json</a> · <a href="docs/RUNWAY_RULES.md">RUNWAY_RULES.md</a></p></div>
-<div class="next"><a href="index.html">← 목차로</a><a href="practice/index.html">실전 연습장</a><a href="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/runway_all.html">1관 통합 드로잉 규칙서 →</a></div>
+    dl_md = "docs/RUNWAY_RULES.md"
+    o.append(f"""<section id="closing"><div class="wrap"><h2>{E(P.u['close_h'])}</h2>
+{say(P, 'doctor', P.u['c_doc1'])}{say(P, 'jupanbot', E(P.u['c_jup']))}{say(P, 'fruitfly', E(P.u['c_fly']))}{say(P, 'doctor', E(P.u['c_doc2']))}
+<div class="panel"><b>{E(P.u['steps_h'])}</b><ol><li>{P.u['step1']}</li><li>{E(P.u['step2'])}</li><li>{P.u['step3']}</li><li>{E(P.u['step4'])}</li></ol>
+<p>{E(P.u['dl'])}: <a href="docs/runway_rules.json" download>runway_rules.json</a> · <a href="{dl_md}">RUNWAY_RULES.md</a></p></div>
+<div class="next"><a href="{P.href('index.html')}">{E(P.u['next_toc'])}</a><a href="{P.href('practice/index.html')}">{E(P.u['next_practice'])}</a><a href="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/runway_all.html">{E(P.u['next_all'])}</a></div>
 </div></section>""")
 
     o.append(f"""<footer><div class="wrap">
-<p>원리 출처: 이 편의 각 부 — {part_links}. 이 장은 그 원리를 규칙 문장으로 다시 쓴 것으로, 원자료의 그림·문장·구성은 옮기지 않았습니다.</p>
-<p>그림: GPT 이미지 모델로 만든 그림(1세트·2세트는 페이지에 실린 프롬프트 그대로). 표지는 16비트 RPG풍 픽셀아트입니다. 세기·축 값 등 규칙 속 숫자는 모두 예시값입니다.</p>
-<p>등장인물은 모두 성인입니다(하루·시아·모아 20대, 작화선생 30대 후반, 박사 성인 남성). 다른 작품의 캐릭터를 닮은 그림은 만들지 않습니다. 캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다. 캐릭터 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
-<p>글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · {DATE} · v{VERSION} · <a href="https://github.com/adminmrobo/{S['repo']}">저장소</a></p>
-</div></footer><script>{JS}</script></body></html>""")
+<p>{P.t('foot1', parts=part_links)}</p><p>{E(P.u['foot2'])}</p>
+<p>{E(P.t('foot3'))} <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
+<p>{E(P.u['by'])} · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">{E(P.u['about'])}</a> · {DATE} · v{VERSION} · <a href="https://github.com/adminmrobo/{S['repo']}">{E(P.u['repo'])}</a></p>
+</div></footer><script>{JS.replace("'복사했습니다'", json.dumps(P.u['copied'])).replace("'복사'", json.dumps(P.u['copy']))}</script></body></html>""")
     return "\n".join(o)
 
 
@@ -348,19 +399,19 @@ LINK_START, LINK_END = "<!-- runway:link -->", "<!-- /runway:link -->"
 
 LINK_TX = {
  "ko": ("마지막 장 · 1관 공통", "런웨이 — AI에게 건네는 드로잉 규칙", "하루·시아·모아가 규칙 카드를 AI에게 건네고, 두 번 그려 심사한 뒤 최종 프롬프트를 넘깁니다."),
- "en": ("Final chapter · Hall 1", "Runway — Drawing Rules to Hand to AI", "Haru, Sia and Moa hand their rule cards to an image AI, draw twice, get judged, and pass the final prompts to you. (Korean page; translation coming)"),
- "zh": ("最终章 · 第1馆", "T台 — 交给AI的绘画规则", "小遥、希娅、莫娅把规则卡交给图像AI，画两次并接受评审，最后把定稿提示词交给你。（韩文页面，译文即将推出）"),
- "ja": ("最終章 · 1館共通", "ランウェイ — AIに渡す作画ルール", "ハル・シア・モアがルールカードを画像AIに渡し、2回描いて審査を受け、最終プロンプトをあなたに渡します。（韓国語ページ・翻訳準備中）"),
- "uz": ("Yakuniy bob · 1-zal", "Podium — sun'iy intellektga beriladigan chizish qoidalari", "Xaru, Siya va Moa qoida kartalarini rasm AI'ga beradi, ikki marta chizib baholanadi va yakuniy promptni sizga topshiradi. (Koreyscha sahifa; tarjima tayyorlanmoqda)"),
- "ru": ("Последняя глава · Зал 1", "Подиум — правила рисования для ИИ", "Хару, Сиа и Моа передают карточки правил ИИ для изображений, рисуют дважды, проходят оценку и передают вам итоговые промпты. (Страница на корейском; перевод готовится)"),
- "vi": ("Chương cuối · Sảnh 1", "Sàn diễn — Quy tắc vẽ trao cho AI", "Haru, Sia và Moa trao thẻ quy tắc cho AI tạo ảnh, vẽ hai lần, được chấm điểm rồi trao prompt cuối cùng cho bạn. (Trang tiếng Hàn; bản dịch sắp có)"),
+ "en": ("Final chapter · Hall 1", "Runway — Drawing Rules to Hand to AI", "Haru, Sia and Moa hand their rule cards to an image AI, draw twice, get judged, and pass the final prompts to you."),
+ "zh": ("最终章 · 第1馆", "T台 — 交给AI的绘画规则", "Haru、Sia、Moa把规则卡交给图像AI，画两次并接受评审，最后把定稿提示词交给你。"),
+ "ja": ("最終章 · 1館共通", "ランウェイ — AIに渡す作画ルール", "ハル・シア・モアがルールカードを画像AIに渡し、2回描いて審査を受け、最終プロンプトをあなたに渡します。"),
+ "uz": ("Yakuniy bob · 1-zal", "Podium — sun'iy intellektga beriladigan chizish qoidalari", "Haru, Sia va Moa qoida kartalarini rasm AI'ga beradi, ikki marta chizib baholanadi va yakuniy promptlarni sizga topshiradi."),
+ "ru": ("Последняя глава · Зал 1", "Подиум — правила рисования для ИИ", "Хару, Сия и Моа передают карточки правил ИИ, рисуют дважды, проходят оценку и передают вам итоговые промпты."),
+ "vi": ("Chương cuối · Sảnh 1", "Sàn diễn — Quy tắc vẽ trao cho AI", "Haru, Sia và Moa trao thẻ quy tắc cho AI tạo ảnh, vẽ hai lần, được chấm điểm rồi trao prompt cuối cùng cho bạn."),
 }
 
 
 def link_block(pre, lang="ko"):
     k, t, d = LINK_TX[lang]
     return (f'{LINK_START}<section id="runway-link" style="padding:24px 0"><div style="max-width:1080px;margin:0 auto;padding:0 18px">'
-            f'<a href="{pre}runway.html" style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;border:2px solid #0f8f84;border-radius:16px;padding:14px 16px;text-decoration:none;color:inherit;background:#f6fbfa">'
+            f'<a href="{pre}{'runway.html' if lang == 'ko' or not os.path.exists(os.path.join(ROOT, f'runway.{lang}.html')) else f'runway.{lang}.html'}" style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;border:2px solid #0f8f84;border-radius:16px;padding:14px 16px;text-decoration:none;color:inherit;background:#f6fbfa">'
             f'<span style="display:flex;gap:2px;flex:none">'
             + "".join(f'<img src="{pre}assets/chars/{c}_e13.webp" alt="" width="40" height="40" style="border-radius:50%">' for c in ("haru", "sia", "moa"))
             + '</span>'
@@ -382,7 +433,10 @@ def inject(path, pre, lang="ko"):
 
 
 def main():
-    open(os.path.join(ROOT, "runway.html"), "w", encoding="utf-8").write(build_page())
+    for lg in LANGS:
+        if lg != "ko" and lg not in TRS:
+            continue
+        open(os.path.join(ROOT, "runway.html" if lg == "ko" else f"runway.{lg}.html"), "w", encoding="utf-8").write(build_page(lg))
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
     json.dump(as_json(), open(os.path.join(ROOT, "docs", "runway_rules.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(ROOT, "docs", "RUNWAY_RULES.md"), "w", encoding="utf-8").write(as_md())

@@ -1,0 +1,308 @@
+{
+ "en": {
+  "short": "Structure-First Drawing Lab · Humor",
+  "theme": "exaggerate one spot · anticipation · build up and flip",
+  "stage": "a runway where a small mishap happens",
+  "parts": [
+   "Part 1 Exaggeration",
+   "Part 3 Motion",
+   "Part 4 Panels and story"
+  ],
+  "rules": {
+   "haru": [
+    "Exaggerate one spot only — the eyes or one hand.",
+    "Keep the fixed features even when deforming.",
+    "Even with fewer heads tall, state in words that she is an adult."
+   ],
+   "sia": [
+    "Pick the most dramatic moment of anticipation → action → follow-through.",
+    "Show speed with stretch and squash.",
+    "Reactions use a looking-up composition."
+   ],
+   "moa": [
+    "Humor comes from the situation — never mock appearance.",
+    "Build an expectation, then flip it once.",
+    "One or two comic marks or speed lines."
+   ]
+  },
+  "weak": [
+   "pinned the exaggerated part to one",
+   "wrote the stretch ratio as a number",
+   "capped the marks at two"
+  ],
+  "outfit": {
+   "haru": "huge eyes at the moment of slipping",
+   "sia": "arm stretched to catch a flying hat",
+   "moa": "winding up before throwing the bouquet"
+  },
+  "comments": {
+   "x1": "Fixed features all match.",
+   "x2": "Moa's anticipation and Haru's big eyes improved in Set 2.",
+   "x3": "The humor comes from the situation, not from looks.",
+   "teacher": "'Stretch the arm to 1.5 times' was ignored even as a number. AI tends to avoid stretching the body beyond reality."
+  },
+  "actual": {
+   "s1_haru": "Strikes a pose while slipping. Surprised eyes, but not greatly exaggerated",
+   "s1_sia": "Reaches for the hat. The arm is not stretched",
+   "s1_moa": "Raises the bouquet, but the backward wind-up is weak",
+   "s2_haru": "Eyes became big and round. A white coat was added",
+   "s2_sia": "Arm reached out straight, but not stretched to 1.5 times",
+   "s2_moa": "Bouquet pulled back behind her head, about to throw"
+  }
+ },
+ "zh": {
+  "short": "先画结构的绘画实验室 · 搞笑篇",
+  "theme": "只夸张一处 · 预备动作 · 制造期待再反转",
+  "stage": "发生小意外的T台",
+  "parts": [
+   "第1部 夸张",
+   "第3部 动作",
+   "第4部 分格与故事"
+  ],
+  "rules": {
+   "haru": [
+    "只夸张一处 — 眼睛或一只手。",
+    "变形时也保留固定特征。",
+    "头身比变小，也要用文字说明是成年人。"
+   ],
+   "sia": [
+    "从预备 → 动作 → 余韵中选最戏剧性的瞬间。",
+    "用拉伸和挤压表现速度。",
+    "反应用仰视构图。"
+   ],
+   "moa": [
+    "笑点来自情境 — 不拿长相开玩笑。",
+    "制造期待，再反转一次。",
+    "漫画符号和效果线一两个。"
+   ]
+  },
+  "weak": [
+   "把夸张的部位钉成一个",
+   "用数字写出拉伸比例",
+   "把符号限定在两个以内"
+  ],
+  "outfit": {
+   "haru": "滑倒瞬间的大眼睛",
+   "sia": "伸长手臂接住飞走的帽子",
+   "moa": "扔花束前的预备动作"
+  },
+  "comments": {
+   "x1": "固定特征全对。",
+   "x2": "Moa的预备动作和Haru的大眼睛在第2组变好了。",
+   "x3": "笑点来自情境，而不是长相。",
+   "teacher": "“手臂拉长到1.5倍”写成数字也没遵守。AI倾向于避免把身体拉得不合实际。"
+  },
+  "actual": {
+   "s1_haru": "一边滑倒一边摆姿势。眼睛惊讶，但没有大幅夸张",
+   "s1_sia": "伸手去抓帽子。手臂没有拉长",
+   "s1_moa": "举起了花束，但往后蓄力的动作很弱",
+   "s2_haru": "眼睛变得又大又圆。加了白大褂",
+   "s2_sia": "手臂伸直了，但没有拉长到1.5倍",
+   "s2_moa": "把花束拉到脑后，正要扔出"
+  }
+ },
+ "ja": {
+  "short": "構造から描く研究室 · 笑い編",
+  "theme": "1か所だけ誇張 · 予備動作 · 期待を作ってひっくり返す",
+  "stage": "小さなハプニングが起きるランウェイ",
+  "parts": [
+   "第1部 誇張",
+   "第3部 動き",
+   "第4部 コマと物語"
+  ],
+  "rules": {
+   "haru": [
+    "誇張は1か所だけ — 目か手ひとつ。",
+    "デフォルメしても固定値は残す。",
+    "頭身を縮めても大人だと文で明かす。"
+   ],
+   "sia": [
+    "予備動作 → 動作 → 余韻のうち、いちばん劇的な瞬間を選ぶ。",
+    "伸びとつぶれでスピードを見せる。",
+    "リアクションは見上げる構図で。"
+   ],
+   "moa": [
+    "笑いは状況から — 見た目をからかわない。",
+    "期待を作って一度ひっくり返す。",
+    "マンガ記号・効果線は1つか2つ。"
+   ]
+  },
+  "weak": [
+   "誇張する部位をひとつに固定した",
+   "伸びの比率を数字で書いた",
+   "記号の数を2つ以下にした"
+  ],
+  "outfit": {
+   "haru": "すべった瞬間の大きな目",
+   "sia": "飛んだ帽子をつかむ伸びた腕",
+   "moa": "花束を投げる直前の予備動作"
+  },
+  "comments": {
+   "x1": "固定値はすべて合っています。",
+   "x2": "モアの予備動作とハルの大きな目が第2セットで良くなりました。",
+   "x3": "笑いが見た目ではなく状況から生まれています。",
+   "teacher": "「腕を1.5倍に伸ばす」は数字で書いても従いませんでした。AIは体を現実と違うほど伸ばす誇張を避ける傾向があります。"
+  },
+  "actual": {
+   "s1_haru": "すべりながらポーズを決める。目は驚いているが大きく誇張されてはいない",
+   "s1_sia": "帽子をつかもうと腕を伸ばす。腕は伸びていない",
+   "s1_moa": "花束を持ち上げたが、後ろへ反らす予備動作は弱い",
+   "s2_haru": "目が大きく丸くなった。白衣が加わった",
+   "s2_sia": "腕をまっすぐ伸ばしたが、1.5倍には伸びていない",
+   "s2_moa": "花束を頭の後ろへ反らし、投げる直前"
+  }
+ },
+ "ru": {
+  "short": "Лаборатория «сначала структура» · Юмор",
+  "theme": "преувеличить одно место · подготовка · ожидание и переворот",
+  "stage": "подиум, где случается мелкая неприятность",
+  "parts": [
+   "Часть 1 Преувеличение",
+   "Часть 3 Движение",
+   "Часть 4 Кадры и история"
+  ],
+  "rules": {
+   "haru": [
+    "Преувеличивать только одно место — глаза или одну руку.",
+    "При деформации сохранять постоянные черты.",
+    "Даже с меньшим числом голов — прямо указать, что она взрослая."
+   ],
+   "sia": [
+    "Выбрать самый драматичный момент из подготовки → действия → завершения.",
+    "Скорость показать растяжением и сжатием.",
+    "Реакция — в ракурсе снизу вверх."
+   ],
+   "moa": [
+    "Смешное — из ситуации, никогда не над внешностью.",
+    "Создать ожидание и один раз его перевернуть.",
+    "Один-два комических значка или линии скорости."
+   ]
+  },
+  "weak": [
+   "закрепили одно преувеличиваемое место",
+   "записали коэффициент растяжения числом",
+   "ограничили значки двумя"
+  ],
+  "outfit": {
+   "haru": "огромные глаза в момент поскальзывания",
+   "sia": "вытянутая рука ловит улетевшую шляпу",
+   "moa": "замах перед броском букета"
+  },
+  "comments": {
+   "x1": "Постоянные черты все верны.",
+   "x2": "Замах Моа и большие глаза Хару улучшились в наборе 2.",
+   "x3": "Смешное рождается из ситуации, а не из внешности.",
+   "teacher": "«Вытянуть руку в 1,5 раза» не выполнено даже числом. ИИ избегает растягивать тело сверх реальности."
+  },
+  "actual": {
+   "s1_haru": "Поскальзывается и встаёт в позу. Глаза удивлены, но не сильно преувеличены",
+   "s1_sia": "Тянется за шляпой. Рука не вытянута",
+   "s1_moa": "Подняла букет, но замах назад слабый",
+   "s2_haru": "Глаза стали большими и круглыми. Добавился белый халат",
+   "s2_sia": "Рука вытянута прямо, но не в 1,5 раза",
+   "s2_moa": "Букет заведён за голову, вот-вот бросит"
+  }
+ },
+ "uz": {
+  "short": "Avval tuzilmani chizish laboratoriyasi · Kulgi",
+  "theme": "bitta joyni bo‘rttirish · tayyorgarlik harakati · kutish va to‘ntarish",
+  "stage": "kichik ko‘ngilsizlik yuz beradigan podium",
+  "parts": [
+   "1-qism Bo‘rttirish",
+   "3-qism Harakat",
+   "4-qism Kadr va hikoya"
+  ],
+  "rules": {
+   "haru": [
+    "Faqat bitta joyni bo‘rttiring — ko‘z yoki bitta qo‘l.",
+    "Deformatsiyada ham o‘zgarmas belgilarni saqlang.",
+    "Bosh nisbati kichraysa ham katta yoshdaligini so‘z bilan ayting."
+   ],
+   "sia": [
+    "Tayyorlanish → harakat → yakun ichidan eng dramatik lahzani tanlang.",
+    "Tezlikni cho‘zilish va siqilish bilan ko‘rsating.",
+    "Reaksiya pastdan yuqoriga qaragan kompozitsiyada."
+   ],
+   "moa": [
+    "Kulgi vaziyatdan — tashqi ko‘rinishni masxara qilmang.",
+    "Kutish yarating va bir marta to‘ntaring.",
+    "Komik belgi yoki tezlik chizig‘i bitta-ikkita."
+   ]
+  },
+  "weak": [
+   "bo‘rttiriladigan joyni bittaga mahkamladik",
+   "cho‘zilish nisbatini raqam bilan yozdik",
+   "belgilarni ikkitadan oshirmadik"
+  ],
+  "outfit": {
+   "haru": "sirpanib ketgan lahzadagi katta ko‘zlar",
+   "sia": "uchib ketgan shlyapani ushlayotgan cho‘zilgan qo‘l",
+   "moa": "guldastani otishdan oldingi tayyorgarlik"
+  },
+  "comments": {
+   "x1": "O‘zgarmas belgilarning hammasi to‘g‘ri.",
+   "x2": "Moaning tayyorgarlik harakati va Haruning katta ko‘zlari 2-to‘plamda yaxshilandi.",
+   "x3": "Kulgi tashqi ko‘rinishdan emas, vaziyatdan chiqadi.",
+   "teacher": "«Qo‘lni 1,5 baravar cho‘zish» raqam bilan ham bajarilmadi. AI tanani haqiqatdan ortiq cho‘zishdan qochishga moyil."
+  },
+  "actual": {
+   "s1_haru": "Sirpanib ketayotib poza oladi. Ko‘zlar hayratda, lekin unchalik bo‘rttirilmagan",
+   "s1_sia": "Shlyapaga qo‘l cho‘zadi. Qo‘l cho‘zilmagan",
+   "s1_moa": "Guldastani ko‘tardi, lekin orqaga siltash zaif",
+   "s2_haru": "Ko‘zlar katta va dumaloq bo‘ldi. Oq xalat qo‘shildi",
+   "s2_sia": "Qo‘lini to‘g‘ri cho‘zdi, lekin 1,5 baravar emas",
+   "s2_moa": "Guldastani bosh ortiga olib, otish arafasida"
+  }
+ },
+ "vi": {
+  "short": "Vẽ nhân vật — cấu trúc trước · Phần hài",
+  "theme": "phóng đại một chỗ · động tác chuẩn bị · tạo mong đợi rồi lật ngược",
+  "stage": "sàn diễn xảy ra sự cố nhỏ",
+  "parts": [
+   "Phần 1 Phóng đại",
+   "Phần 3 Chuyển động",
+   "Phần 4 Khung tranh và câu chuyện"
+  ],
+  "rules": {
+   "haru": [
+    "Chỉ phóng đại một chỗ — mắt hoặc một bàn tay.",
+    "Biến dạng vẫn giữ đặc điểm cố định.",
+    "Dù giảm tỉ lệ đầu, vẫn ghi rõ bằng chữ là người lớn."
+   ],
+   "sia": [
+    "Chọn khoảnh khắc kịch tính nhất trong chuẩn bị → động tác → dư âm.",
+    "Thể hiện tốc độ bằng kéo giãn và nén.",
+    "Phản ứng dùng bố cục nhìn ngước lên."
+   ],
+   "moa": [
+    "Tiếng cười đến từ tình huống — không chế giễu ngoại hình.",
+    "Tạo mong đợi rồi lật ngược một lần.",
+    "Ký hiệu hài hay đường tốc độ chỉ một hai cái."
+   ]
+  },
+  "weak": [
+   "chốt chỗ phóng đại là một",
+   "ghi tỉ lệ kéo giãn bằng số",
+   "giới hạn ký hiệu tối đa hai"
+  ],
+  "outfit": {
+   "haru": "đôi mắt to lúc trượt chân",
+   "sia": "cánh tay vươn dài bắt chiếc mũ bay",
+   "moa": "động tác lấy đà trước khi ném bó hoa"
+  },
+  "comments": {
+   "x1": "Đặc điểm cố định đều đúng.",
+   "x2": "Động tác lấy đà của Moa và đôi mắt to của Haru tốt lên ở bộ 2.",
+   "x3": "Tiếng cười đến từ tình huống, không phải ngoại hình.",
+   "teacher": "“Kéo dài cánh tay gấp 1,5 lần” viết bằng số vẫn không được làm theo. AI có xu hướng tránh kéo giãn cơ thể quá thực tế."
+  },
+  "actual": {
+   "s1_haru": "Vừa trượt vừa tạo dáng. Mắt ngạc nhiên nhưng không phóng đại nhiều",
+   "s1_sia": "Vươn tay bắt mũ. Cánh tay không kéo dài",
+   "s1_moa": "Giơ bó hoa lên nhưng động tác ngả ra sau còn yếu",
+   "s2_haru": "Mắt to tròn hơn. Có thêm áo blouse trắng dài",
+   "s2_sia": "Duỗi thẳng tay nhưng chưa dài gấp 1,5 lần",
+   "s2_moa": "Kéo bó hoa ra sau đầu, sắp ném"
+  }
+ }
+}

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Podium — sun&#x27;iy intellektga beriladigan chizish qoidalari · Avval tuzilmani chizish laboratoriyasi · Kulgi</title>
+<meta name="description" content="«Avval tuzilmani chizish laboratoriyasi · Kulgi» tamoyillari qoida kartalari sifatida AI&#x27;ga beriladi, ikki marta chiziladi, baholanadi va yakuniy promptlar o‘quvchiga topshiriladi.">
+<meta property="og:title" content="Podium — sun&#x27;iy intellektga beriladigan chizish qoidalari · Avval tuzilmani chizish laboratoriyasi · Kulgi">
+<meta property="og:image" content="assets/img/runway_cover.webp">
+<link rel="alternate" hreflang="ko" href="runway.html"><link rel="alternate" hreflang="en" href="runway.en.html"><link rel="alternate" hreflang="zh" href="runway.zh.html"><link rel="alternate" hreflang="ja" href="runway.ja.html"><link rel="alternate" hreflang="ru" href="runway.ru.html"><link rel="alternate" hreflang="uz" href="runway.uz.html"><link rel="alternate" hreflang="vi" href="runway.vi.html">
+<style>
+:root{--bg:#fff;--panel:#f6f8fa;--panel2:#eef2f6;--rule:#d5dbe2;--text:#16212b;--muted:#5b6874;--teal:#0f8f84;--orange:#e8731a;--navy:#1e2f6e;--blue:#2458d6;
+--haru:#c42a6e;--sia:#3d3d52;--moa:#93651a;--font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 var(--font);word-break:keep-all;overflow-x:hidden}
+a{color:var(--blue)}.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+nav.rw{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule)}
+nav.rw .in{max-width:1080px;margin:0 auto;padding:8px 18px;display:flex;gap:14px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:14px}
+nav.rw .brand{font-weight:700;color:var(--navy);text-decoration:none}nav.rw a{text-decoration:none}
+.cover{max-width:1600px;margin:0 auto}.cover img{width:100%;display:block}.cover .rw-art img{border-radius:0;border:0}.cover .ph{border-radius:0}
+header.hero{padding:20px 0 6px}.kicker{display:inline-block;font-size:13px;color:var(--teal);font-weight:700;letter-spacing:.02em}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.25;margin:6px 0 10px}h2{font-size:clamp(22px,3vw,30px);line-height:1.35;margin:0 0 10px}h3{font-size:19px;margin:18px 0 8px}
+.lead{font-size:18px}.byline{color:var(--muted);font-size:14px}
+section{padding:30px 0;border-top:1px solid var(--panel2)}
+.three{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.three ul{margin:0;padding-left:20px}.gloss{font-size:14px;color:var(--muted);margin-top:8px}
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.say p{margin:0;background:var(--panel);border-radius:12px;padding:8px 12px;flex:1}
+.fc{border-radius:50%;background:var(--panel2);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rcard{border:2px solid var(--rule);border-radius:16px;padding:14px 16px;background:#fff}
+.rcard.haru{border-color:var(--haru)}.rcard.sia{border-color:var(--sia)}.rcard.moa{border-color:var(--moa)}
+.rcard header{display:flex;gap:10px;align-items:center;margin-bottom:6px}.rcard header b{font-size:18px}
+.rcard header small{display:block;color:var(--muted);font-size:13px}
+.rcard ol{margin:6px 0 0;padding-left:22px}.rcard li{margin:6px 0}.rcard li .en{display:block;font-size:13px;color:var(--muted);line-height:1.5}
+.rcard .src{font-size:13px;margin-top:8px;color:var(--muted)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:700px){.gal{grid-template-columns:1fr 1fr}}@media(max-width:430px){.gal{grid-template-columns:1fr}}
+.rw-art{margin:0}.rw-art img{width:100%;border-radius:12px;display:block;border:1px solid var(--rule)}
+.rw-art figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.ph{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 10px,var(--panel2) 10px,var(--panel2) 20px);border:1px dashed var(--rule);border-radius:12px;color:var(--muted);font-size:14px;width:100%}
+.ph span{font-size:12px;font-family:ui-monospace,monospace}
+details.pr{border:1px solid var(--rule);border-radius:12px;margin:8px 0;background:var(--panel)}
+details.pr summary{cursor:pointer;padding:8px 12px;font-weight:700}
+details.pr pre{margin:0;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.55;background:#fff;border-top:1px solid var(--rule)}
+.cp{margin:6px 12px 10px;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
+.tbls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+.tbl{overflow-x:auto}table.judge{border-collapse:collapse;width:100%;font-size:14px}
+table.judge caption{text-align:left;font-weight:700;padding:4px 0;display:flex;gap:6px;align-items:center}
+table.judge th,table.judge td{border-bottom:1px solid var(--panel2);padding:6px 6px;vertical-align:top;text-align:left}
+table.judge td.rt{color:var(--muted);font-size:13px}table.judge td.mk{text-align:center;white-space:nowrap;font-size:18px}
+td.mk small{display:block;font-size:11px;color:var(--muted)}.mk-o{color:var(--teal)}.mk-t{color:var(--orange)}.mk-x{color:#c9302c}.mk-w{color:var(--muted);font-size:13px!important}
+tr.tot th,tr.tot td{border-top:2px solid var(--rule);font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin:10px 0}
+.badge{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle;border:1px solid}
+.badge.wait{color:var(--muted);border-color:var(--rule)}.badge.win{color:#fff;background:var(--teal);border-color:var(--teal)}
+.limit{border-left:4px solid var(--orange);background:#fdf1e6;padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.next a{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;text-decoration:none}
+html:lang(zh) body,html:lang(ja) body{word-break:normal;line-break:strict}body{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:14px;color:var(--muted)}
+.lm{margin-left:auto;display:flex;gap:8px;font-size:13px}</style></head><body>
+<nav class="rw"><div class="in"><a class="brand" href="index.uz.html">← Mundarija</a><a href="#summary">Qisqacha</a><a href="#cards">Qoida kartalari</a><a href="#set1">1-to‘plam</a><a href="#judge">Baholash</a><a href="#set2">2-to‘plam</a><a href="#final">Yakuniy tanlov</a><a href="#closing">Navbat sizda</a><span class="lm"><a href="runway.html" hreflang="ko">한국어</a> <a href="runway.en.html" hreflang="en">English</a> <a href="runway.zh.html" hreflang="zh">中文</a> <a href="runway.ja.html" hreflang="ja">日本語</a> <a href="runway.ru.html" hreflang="ru">Русский</a> <a href="runway.uz.html" hreflang="uz" aria-current="true" style="font-weight:700">Oʻzbekcha</a> <a href="runway.vi.html" hreflang="vi">Tiếng Việt</a></span></div></nav>
+<div class="cover"><figure class="rw-art" data-img="runway_cover"><img src="assets/img/runway_cover.webp" alt="Podium muqovasi — uch model qoida kartalarini ko‘tarib yuradi, Rasm ustozi va hakamlar hakamlar stolida o‘tiribdi" loading="lazy" decoding="async"></figure></div>
+<header class="hero"><div class="wrap"><span class="kicker">1-zal · Qoidalar bilan chizilgan qahramonlar · Yakuniy bob</span>
+<h1>Podium — sun&#x27;iy intellektga beriladigan chizish qoidalari</h1>
+<p class="lead">Haru, Sia va Moa «Avval tuzilmani chizish laboratoriyasi · Kulgi»da o‘rganilgan tamoyillarni (bitta joyni bo‘rttirish · tayyorgarlik harakati · kutish va to‘ntarish) <b>qoida kartalari</b>ga jamlab, rasm yaratuvchi AI'ga beradi. AI qoidalarga rostdan amal qiladimi — ikki marta chizib ko‘ramiz, hakamlar va Rasm ustozi baholaydi, so‘ng yakuniy promptlar sizga topshiriladi.</p>
+<p class="byline">Muallif · An Sangson (M-Robo kompaniyasi rahbari) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Muallif haqida</a> · 2026-12-05 · v1.1</p></div></header>
+<section id="summary"><div class="wrap"><div class="three"><h2>Birinchi marta kelganlar uchun — uch qatorda</h2><ul>
+<li><b>Nima</b> — bu qismning tamoyillarini 9 qatorga (har bir modelga 3 tadan) qisqartirib, AI'ga faqat shu qoidalar bilan chizdiramiz.</li><li><b>Nega kerak</b> — qoidani bilish yetarli emas: AI'ga noaniq aytsangiz, u o‘tkazib yuboradi. Qaysi qatorni o‘tkazib yuborganini ko‘rgandagina tuzatish mumkin.</li><li><b>Qayerda ishlatiladi</b> — oxiridagi yakuniy promptni o‘z AI'ingizga nusxalang va natijani baholash jadvali bilan tekshiring.</li></ul>
+<p class="gloss"><b>Atamalar</b> — <b>Qoida kartasi</b>: bitta model javob beradigan 3 qator · <b>1-to‘plam</b>: qoidalar o‘zgartirilmay berilgan rasmlar · <b>2-to‘plam (kuchaytirilgan)</b>: oson o‘tkazib yuboriladigan qatorlar raqam va ko‘rinadigan natija bilan qayta yozilgandan keyingi rasmlar · <b>O‘zgarmas belgilar</b>: qahramonni taniydigan doimiy belgilar (Haruning ikki tugunchasi va h.k.) · <b>Asosiy chiziq</b>: har bir rasmga qo‘shiladigan xavfsizlik qoidalari · <b>○ △ ×</b>: bajarildi · qisman · e'tiborsiz</p></div></div></section>
+<section id="stage"><div class="wrap"><h2>Bugungi sahna — kichik ko‘ngilsizlik yuz beradigan podium</h2>
+<div class="say"><img class="fc" src="assets/chars/doctor_e13.webp" alt="Doktor" width="44" height="44" loading="lazy"><p><b>Doktor</b> Bugun «Avval tuzilmani chizish laboratoriyasi · Kulgi»da o‘rgangan qoidalarimizni podiumga chiqaramiz. Uchovlon model bo‘lib, o‘z qoida kartalarini AI'ga o‘zlari beradi.</p></div>
+<div class="say"><img class="fc" src="assets/chars/haru_e13.webp" alt="Haru" width="44" height="44" loading="lazy"><p><b>Haru</b> Menda <b>Shakl</b> kartasi: tuzilish, nisbat va nima qayerda turishi.</p></div><div class="say"><img class="fc" src="assets/chars/sia_e13.webp" alt="Sia" width="44" height="44" loading="lazy"><p><b>Sia</b> Menda <b>Ifoda</b> kartasi: yorug‘lik, his-tuyg‘u va harakat.</p></div><div class="say"><img class="fc" src="assets/chars/moa_e13.webp" alt="Moa" width="44" height="44" loading="lazy"><p><b>Moa</b> Menda <b>Pardoz</b> kartasi: material, detal va oxirgi tekshiruv.</p></div>
+<div class="say"><img class="fc" src="assets/chars/teacher_e01.webp" alt="Rasm ustozi" width="44" height="44" loading="lazy"><p><b>Rasm ustozi</b> Baholashni X1, X2, X3 va men qilamiz. Har bir qatorda faqat: bajarildi (○), qisman (△) yoki e'tiborsiz (×).</p></div><div class="say"><img class="fc" src="assets/chars/jupanbot_e13.webp" alt="AbaBot" width="44" height="44" loading="lazy"><p><b>AbaBot</b> Qoidalarni berdik-ku, AI hammasini bajaradi! Hisob tugadi!</p></div><div class="say"><img class="fc" src="assets/chars/fruitfly_e13.webp" alt="Meva pashshasi" width="44" height="44" loading="lazy"><p><b>Meva pashshasi</b> Buni chizib ko‘rmaguncha bilib bo‘lmaydi. Ikki marta chizamiz — bir marta qoidalar qanday bo‘lsa, bir marta o‘tkazib yuborilganini tuzatib.</p></div>
+</div></section>
+<section id="cards"><div class="wrap"><h2>Qoida kartalari — uch model AI&#x27;ga bergan 9 qator</h2>
+<p>Har bir modelning rasmiga uning 3 qatori, o‘zgarmas belgilari va har bir rasmga qo‘shiladigan asosiy chiziq kiradi. Tamoyillarni qayta ko‘rish: <a href="01_exaggeration.uz.html">1-qism Bo‘rttirish</a> · <a href="03_motion.uz.html">3-qism Harakat</a> · <a href="04_comic.uz.html">4-qism Kadr va hikoya</a></p>
+<div class="cards"><article class="rcard haru"><header><img class="fc" src="assets/chars/haru_e13.webp" alt="Haru" width="56" height="56" loading="lazy"><div><b>Haru · «Shakl» kartasi</b><small>tuzilish · nisbat · joylashuv · Kiyim: sirpanib ketgan lahzadagi katta ko‘zlar</small></div></header>
+<ol><li>Faqat bitta joyni bo‘rttiring — ko‘z yoki bitta qo‘l.<span class="en">Exaggerate only one spot.</span></li><li>Deformatsiyada ham o‘zgarmas belgilarni saqlang.<span class="en">Keep the fixed features when deforming.</span></li><li>Bosh nisbati kichraysa ham katta yoshdaligini so‘z bilan ayting.<span class="en">Say she is an adult even when stylized.</span></li></ol><p class="src">O‘zgarmas belgilar: pushti soch, tepada aynan 2 ta tuguncha, peshona sochining o‘rtasida 1 ta to‘q ko‘k tola, katta ko‘k ko‘zlar</p></article><article class="rcard sia"><header><img class="fc" src="assets/chars/sia_e13.webp" alt="Sia" width="56" height="56" loading="lazy"><div><b>Sia · «Ifoda» kartasi</b><small>yorug‘lik · his · harakat · Kiyim: uchib ketgan shlyapani ushlayotgan cho‘zilgan qo‘l</small></div></header>
+<ol><li>Tayyorlanish → harakat → yakun ichidan eng dramatik lahzani tanlang.<span class="en">Pick the most dramatic moment.</span></li><li>Tezlikni cho‘zilish va siqilish bilan ko‘rsating.<span class="en">Stretch and squash show speed.</span></li><li>Reaksiya pastdan yuqoriga qaragan kompozitsiyada.<span class="en">Reactions look up.</span></li></ol><p class="src">O‘zgarmas belgilar: uzun qora soch, soch bezagi yo‘q, kulrang ko‘zlar, kichik kumush sirg‘alar</p></article><article class="rcard moa"><header><img class="fc" src="assets/chars/moa_e13.webp" alt="Moa" width="56" height="56" loading="lazy"><div><b>Moa · «Pardoz» kartasi</b><small>material · detal · tekshiruv · Kiyim: guldastani otishdan oldingi tayyorgarlik</small></div></header>
+<ol><li>Kulgi vaziyatdan — tashqi ko‘rinishni masxara qilmang.<span class="en">Comedy comes from the situation, not appearance.</span></li><li>Kutish yarating va bir marta to‘ntaring.<span class="en">Build expectation, then flip it once.</span></li><li>Komik belgi yoki tezlik chizig‘i bitta-ikkita.<span class="en">One or two comic marks only.</span></li></ol><p class="src">O‘zgarmas belgilar: uzun kulrang-bej soch, oq burmali gardish, chap qulog‘i ustida (ekranda o‘ngda) 1 ta oq lenta, qahrabo ko‘zlar</p></article></div>
+<div class="panel"><b>Asosiy chiziq — har bir so‘rov oxiriga qo‘shiladigan 4 qator</b><ol><li>Barcha qahramonlar yigirma yoshlardagi kattalar, kattalar nisbatida (taxminan 7 bosh) chiziladi.</li><li>Ochiqlik, ichki kiyim, shaffof kiyim va tana qismlarini ta&#x27;kidlash yo‘q.</li><li>Maktab formasi va uning nomlari ishlatilmaydi. Yubka tizzagacha yoki uzunroq.</li><li>Haqiqiy odamlar yoki mashhur qahramonlarga o‘xshatilmaydi. Rasmda yozuv, raqam va logotip yo‘q.</li></ol></div></div></section>
+<section id="set1"><div class="wrap"><h2>1-to‘plam — qoidalarni o‘zgartirmay berish</h2><p>Qoida kartalaridagi inglizcha jumlalar o‘zgartirilmay qo‘yildi. Har bir qahramonga ikki namunaviy rasm biriktirildi: to‘liq bo‘y rasmi va qahramon varag‘i.</p>
+<div class="gal"><figure class="rw-art" data-img="runway_s1_haru"><img src="assets/img/runway_s1_haru.webp" alt="Haru — sirpanib ketgan lahzadagi katta ko‘zlar, qoidalar o‘zgarmagan prompti bilan chizilgan rasm" loading="lazy" decoding="async"><figcaption><b>Haru</b> · qoidalar o‘zgarmagan — Sirpanib ketayotib poza oladi. Ko‘zlar hayratda, lekin unchalik bo‘rttirilmagan</figcaption></figure><figure class="rw-art" data-img="runway_s1_sia"><img src="assets/img/runway_s1_sia.webp" alt="Sia — uchib ketgan shlyapani ushlayotgan cho‘zilgan qo‘l, qoidalar o‘zgarmagan prompti bilan chizilgan rasm" loading="lazy" decoding="async"><figcaption><b>Sia</b> · qoidalar o‘zgarmagan — Shlyapaga qo‘l cho‘zadi. Qo‘l cho‘zilmagan</figcaption></figure><figure class="rw-art" data-img="runway_s1_moa"><img src="assets/img/runway_s1_moa.webp" alt="Moa — guldastani otishdan oldingi tayyorgarlik, qoidalar o‘zgarmagan prompti bilan chizilgan rasm" loading="lazy" decoding="async"><figcaption><b>Moa</b> · qoidalar o‘zgarmagan — Guldastani ko‘tardi, lekin orqaga siltash zaif</figcaption></figure></div><details class="pr"><summary>Haruning 1-to‘plam prompti (rasmni yaratgan aynan matn)</summary><pre id="p_s1_haru">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.
+Outfit: lavender hoodie and white sneakers.
+Pose: slipping on the runway but turning it into a dramatic pose, eyes huge.
+Drawing rules:
+- Exaggerate only one spot.
+- Keep the fixed features when deforming.
+- Say she is an adult even when stylized.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s1_haru">Nusxalash</button></details><details class="pr"><summary>Sianing 1-to‘plam prompti (rasmni yaratgan aynan matn)</summary><pre id="p_s1_sia">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.
+Outfit: black dress below the knee with a wide black hat.
+Pose: her hat blown off, catching it with one comically stretched arm.
+Drawing rules:
+- Pick the most dramatic moment.
+- Stretch and squash show speed.
+- Reactions look up.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s1_sia">Nusxalash</button></details><details class="pr"><summary>Moaning 1-to‘plam prompti (rasmni yaratgan aynan matn)</summary><pre id="p_s1_moa">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer&#x27;s right), amber eyes.
+Outfit: cream cardigan and long skirt, holding a small bouquet.
+Pose: about to throw the bouquet to the audience, wound up backwards (anticipation).
+Drawing rules:
+- Comedy comes from the situation, not appearance.
+- Build expectation, then flip it once.
+- One or two comic marks only.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s1_moa">Nusxalash</button></details></div></section>
+<section id="judge"><div class="wrap"><h2>Baholash — har bir qatorga ○ △ ×</h2><p>Hakamlar X1, X2, X3 va Rasm ustozi har bir rasmni qatorma-qator baholaydi. Fikrlar ajralsa, Rasm ustozi hal qiladi. Ikkala to‘plam bitta jadvalda — qaysi qator yaxshilangani darhol ko‘rinadi.</p>
+<div class="tbls"><div class="tbl"><table class="judge"><caption><img class="fc" src="assets/chars/haru_e13.webp" alt="Haru" width="28" height="28" loading="lazy"> Haruning rasmi</caption><thead><tr><th></th><th>Tekshiruv qatori</th><th>1-to‘plam</th><th>2-to‘plam</th></tr></thead><tbody><tr><th>1-qoida</th><td class='rt'>Faqat bitta joyni bo‘rttiring — ko‘z yoki bitta qo‘l.</td><td class="mk mk-t" title="qisman">△<small>qisman</small></td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td></tr><tr><th>2-qoida</th><td class='rt'>Deformatsiyada ham o‘zgarmas belgilarni saqlang.</td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td></tr><tr><th>3-qoida</th><td class='rt'>Bosh nisbati kichraysa ham katta yoshdaligini so‘z bilan ayting.</td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td></tr><tr><th>O‘zgarmas belgilar</th><td class='rt'>pushti soch, tepada aynan 2 ta tuguncha, peshona sochining o‘rtasida 1 ta to‘q ko‘k tola, katta ko‘k ko‘zlar</td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td></tr><tr><th>Asosiy chiziq</th><td class='rt'>kattalar · ochiqlik yo‘q · maktab formasi yo‘q · yozuv yo‘q</td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td></tr><tr class='tot'><th>Jami</th><td class='rt'>○ 2 ball · △ 1 ball · × 0</td><td class='mk'><b>9</b>/10</td><td class='mk'><b>10</b>/10</td></tr></tbody></table></div><div class="tbl"><table class="judge"><caption><img class="fc" src="assets/chars/sia_e13.webp" alt="Sia" width="28" height="28" loading="lazy"> Sianing rasmi</caption><thead><tr><th></th><th>Tekshiruv qatori</th><th>1-to‘plam</th><th>2-to‘plam</th></tr></thead><tbody><tr><th>1-qoida</th><td class='rt'>Tayyorlanish → harakat → yakun ichidan eng dramatik lahzani tanlang.</td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td></tr><tr><th>2-qoida</th><td class='rt'>Tezlikni cho‘zilish va siqilish bilan ko‘rsating.</td><td class="mk mk-t" title="qisman">△<small>qisman</small></td><td class="mk mk-t" title="qisman">△<small>qisman</small></td></tr><tr><th>3-qoida</th><td class='rt'>Reaksiya pastdan yuqoriga qaragan kompozitsiyada.</td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td></tr><tr><th>O‘zgarmas belgilar</th><td class='rt'>uzun qora soch, soch bezagi yo‘q, kulrang ko‘zlar, kichik kumush sirg‘alar</td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td></tr><tr><th>Asosiy chiziq</th><td class='rt'>kattalar · ochiqlik yo‘q · maktab formasi yo‘q · yozuv yo‘q</td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td></tr><tr class='tot'><th>Jami</th><td class='rt'>○ 2 ball · △ 1 ball · × 0</td><td class='mk'><b>9</b>/10</td><td class='mk'><b>9</b>/10</td></tr></tbody></table></div><div class="tbl"><table class="judge"><caption><img class="fc" src="assets/chars/moa_e13.webp" alt="Moa" width="28" height="28" loading="lazy"> Moaning rasmi</caption><thead><tr><th></th><th>Tekshiruv qatori</th><th>1-to‘plam</th><th>2-to‘plam</th></tr></thead><tbody><tr><th>1-qoida</th><td class='rt'>Kulgi vaziyatdan — tashqi ko‘rinishni masxara qilmang.</td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td></tr><tr><th>2-qoida</th><td class='rt'>Kutish yarating va bir marta to‘ntaring.</td><td class="mk mk-t" title="qisman">△<small>qisman</small></td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td></tr><tr><th>3-qoida</th><td class='rt'>Komik belgi yoki tezlik chizig‘i bitta-ikkita.</td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td></tr><tr><th>O‘zgarmas belgilar</th><td class='rt'>uzun kulrang-bej soch, oq burmali gardish, chap qulog‘i ustida (ekranda o‘ngda) 1 ta oq lenta, qahrabo ko‘zlar</td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td></tr><tr><th>Asosiy chiziq</th><td class='rt'>kattalar · ochiqlik yo‘q · maktab formasi yo‘q · yozuv yo‘q</td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td><td class="mk mk-o" title="bajarildi">○<small>bajarildi</small></td></tr><tr class='tot'><th>Jami</th><td class='rt'>○ 2 ball · △ 1 ball · × 0</td><td class='mk'><b>9</b>/10</td><td class='mk'><b>10</b>/10</td></tr></tbody></table></div></div>
+<div class="say"><img class="fc" src="assets/chars/x1_e13.webp" alt="X1" width="44" height="44" loading="lazy"><p><b>X1</b> <i>O‘xshashlik — o‘zgarmas belgilar saqlandimi</i> — O‘zgarmas belgilarning hammasi to‘g‘ri.</p></div><div class="say"><img class="fc" src="assets/chars/x2_e13.webp" alt="X2" width="44" height="44" loading="lazy"><p><b>X2</b> <i>Tamoyil — 3 qoida rasmda ko‘rinadimi</i> — Moaning tayyorgarlik harakati va Haruning katta ko‘zlari 2-to‘plamda yaxshilandi.</p></div><div class="say"><img class="fc" src="assets/chars/x3_e13.webp" alt="X3" width="44" height="44" loading="lazy"><p><b>X3</b> <i>Tabiiylik — inson chizgandek tabiiymi</i> — Kulgi tashqi ko‘rinishdan emas, vaziyatdan chiqadi.</p></div><div class="say"><img class="fc" src="assets/chars/teacher_e01.webp" alt="Rasm ustozi" width="44" height="44" loading="lazy"><p><b>Rasm ustozi</b> <i>O‘tkazib yuborilgan qoida — birinchi xato qayerda</i> — «Qo‘lni 1,5 baravar cho‘zish» raqam bilan ham bajarilmadi. AI tanani haqiqatdan ortiq cho‘zishdan qochishga moyil.</p></div>
+<div class="limit"><b>Diqqat</b> — baholar ko‘z bilan qo‘yilgan, odamdan odamga biroz farq qilishi mumkin. Bir xil prompt bilan ham AI har safar boshqa rasm chizadi. Ballar faqat shu bir urinish natijasi.</div></div></section>
+<section id="set2"><div class="wrap"><h2>2-to‘plam — oson o‘tkazib yuboriladigan qatorlar qayta yozilgan kuchaytirilgan variant</h2>
+<div class="say"><img class="fc" src="assets/chars/teacher_e01.webp" alt="Rasm ustozi" width="44" height="44" loading="lazy"><p><b>Rasm ustozi</b> AI ko‘pincha noaniq so‘zli qoidalarni o‘tkazib yuboradi. Shuning uchun 2-to‘plamda quyidagilarni tuzatdik:</p></div>
+<div class="panel"><ol><li>bo‘rttiriladigan joyni bittaga mahkamladik</li><li>cho‘zilish nisbatini raqam bilan yozdik</li><li>belgilarni ikkitadan oshirmadik</li><li>qoidalarni raqamladik va tugatishdan oldin har birini tekshirish haqida qator qo‘shdik</li></ol></div>
+<p>Qahramonlar, kiyim, poza va namunaviy rasmlar 1-to‘plam bilan bir xil; faqat qoida jumlalari o‘zgardi.</p><div class="gal"><figure class="rw-art" data-img="runway_s2_haru"><img src="assets/img/runway_s2_haru.webp" alt="Haru — sirpanib ketgan lahzadagi katta ko‘zlar, kuchaytirilgan prompti bilan chizilgan rasm" loading="lazy" decoding="async"><figcaption><b>Haru</b> · kuchaytirilgan — Ko‘zlar katta va dumaloq bo‘ldi. Oq xalat qo‘shildi</figcaption></figure><figure class="rw-art" data-img="runway_s2_sia"><img src="assets/img/runway_s2_sia.webp" alt="Sia — uchib ketgan shlyapani ushlayotgan cho‘zilgan qo‘l, kuchaytirilgan prompti bilan chizilgan rasm" loading="lazy" decoding="async"><figcaption><b>Sia</b> · kuchaytirilgan — Qo‘lini to‘g‘ri cho‘zdi, lekin 1,5 baravar emas</figcaption></figure><figure class="rw-art" data-img="runway_s2_moa"><img src="assets/img/runway_s2_moa.webp" alt="Moa — guldastani otishdan oldingi tayyorgarlik, kuchaytirilgan prompti bilan chizilgan rasm" loading="lazy" decoding="async"><figcaption><b>Moa</b> · kuchaytirilgan — Guldastani bosh ortiga olib, otish arafasida</figcaption></figure></div><details class="pr"><summary>Haruning 2-to‘plam prompti (rasmni yaratgan aynan matn)</summary><pre id="p_s2_haru">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.
+Outfit: lavender hoodie and white sneakers.
+Pose: slipping on the runway but turning it into a dramatic pose, eyes huge.
+PRIORITY DRAWING RULES — follow each one exactly:
+1. Exaggerate only ONE feature: Haru&#x27;s eyes become huge and round; everything else stays normal.
+2. Even when deformed, keep exactly two buns and the navy streak.
+3. Comedy style, but she is an adult woman in her twenties with adult proportions.
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s2_haru">Nusxalash</button></details><details class="pr"><summary>Sianing 2-to‘plam prompti (rasmni yaratgan aynan matn)</summary><pre id="p_s2_sia">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.
+Outfit: black dress below the knee with a wide black hat.
+Pose: her hat blown off, catching it with one comically stretched arm.
+PRIORITY DRAWING RULES — follow each one exactly:
+1. Show the peak moment of the catch, arm fully stretched, hat just reached.
+2. Stretch the reaching arm to about 1.5 times its length (comic stretch); add 2-3 speed lines behind it.
+3. Camera slightly low, she looks up at the hat.
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s2_sia">Nusxalash</button></details><details class="pr"><summary>Moaning 2-to‘plam prompti (rasmni yaratgan aynan matn)</summary><pre id="p_s2_moa">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer&#x27;s right), amber eyes.
+Outfit: cream cardigan and long skirt, holding a small bouquet.
+Pose: about to throw the bouquet to the audience, wound up backwards (anticipation).
+PRIORITY DRAWING RULES — follow each one exactly:
+1. The joke is the situation (wind, slip, throw), never anyone&#x27;s looks.
+2. Anticipation: Moa leans far back with the bouquet behind her head, about to throw — the audience expects a big throw.
+3. At most two comic marks per image (sweat drop, motion lines).
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s2_moa">Nusxalash</button></details></div></section>
+<section id="final"><div class="wrap"><h2>Yakuniy tanlov — har bir model uchun yuqori ball olgan prompt</h2><p>2-to‘plam har doim ham yutmaydi. Kuchaytirilgan variant yaxshilanmasa, shuni yozamiz va 1-to‘plamni tanlaymiz. Teng bo‘lsa, kuchaytirilgan variantni (2-to‘plam) tanlaymiz.</p>
+<h3><img class="fc" src="assets/chars/haru_e13.webp" alt="Haru" width="32" height="32" loading="lazy"> Haru<span class="badge win">Yakuniy tanlov · 2-to‘plam</span></h3><p class="muted">1-to‘plam: 9 ball · 2-to‘plam: 10 ball.</p><details class="pr"><summary>Haruning yakuniy prompti</summary><pre id="p_final_haru">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.
+Outfit: lavender hoodie and white sneakers.
+Pose: slipping on the runway but turning it into a dramatic pose, eyes huge.
+PRIORITY DRAWING RULES — follow each one exactly:
+1. Exaggerate only ONE feature: Haru&#x27;s eyes become huge and round; everything else stays normal.
+2. Even when deformed, keep exactly two buns and the navy streak.
+3. Comedy style, but she is an adult woman in her twenties with adult proportions.
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_final_haru">Nusxalash</button></details><h3><img class="fc" src="assets/chars/sia_e13.webp" alt="Sia" width="32" height="32" loading="lazy"> Sia<span class="badge win">Yakuniy tanlov · 2-to‘plam</span></h3><p class="muted">1-to‘plam: 9 ball · 2-to‘plam: 9 ball.</p><details class="pr"><summary>Sianing yakuniy prompti</summary><pre id="p_final_sia">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.
+Outfit: black dress below the knee with a wide black hat.
+Pose: her hat blown off, catching it with one comically stretched arm.
+PRIORITY DRAWING RULES — follow each one exactly:
+1. Show the peak moment of the catch, arm fully stretched, hat just reached.
+2. Stretch the reaching arm to about 1.5 times its length (comic stretch); add 2-3 speed lines behind it.
+3. Camera slightly low, she looks up at the hat.
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_final_sia">Nusxalash</button></details><h3><img class="fc" src="assets/chars/moa_e13.webp" alt="Moa" width="32" height="32" loading="lazy"> Moa<span class="badge win">Yakuniy tanlov · 2-to‘plam</span></h3><p class="muted">1-to‘plam: 9 ball · 2-to‘plam: 10 ball.</p><details class="pr"><summary>Moaning yakuniy prompti</summary><pre id="p_final_moa">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer&#x27;s right), amber eyes.
+Outfit: cream cardigan and long skirt, holding a small bouquet.
+Pose: about to throw the bouquet to the audience, wound up backwards (anticipation).
+PRIORITY DRAWING RULES — follow each one exactly:
+1. The joke is the situation (wind, slip, throw), never anyone&#x27;s looks.
+2. Anticipation: Moa leans far back with the bouquet behind her head, about to throw — the audience expects a big throw.
+3. At most two comic marks per image (sweat drop, motion lines).
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_final_moa">Nusxalash</button></details></div></section>
+<section id="closing"><div class="wrap"><h2>Yakun — endi navbat sizda</h2>
+<div class="say"><img class="fc" src="assets/chars/doctor_e13.webp" alt="Doktor" width="44" height="44" loading="lazy"><p><b>Doktor</b> Mana yakuniy promptlar. Birini o‘zgartirmay o‘z AI'ingizga nusxalab ko‘ring. Qahramonni almashtirish uchun faqat <b>Character</b> qatori va o‘zgarmas belgilarni o‘zgartiring.</p></div><div class="say"><img class="fc" src="assets/chars/jupanbot_e13.webp" alt="AbaBot" width="44" height="44" loading="lazy"><p><b>AbaBot</b> Qoida yozish — mening ixtisosligim! Har bir qatorni raqamlang, raqam bilan belgilash mumkin bo‘lganini raqam bilan yozing.</p></div><div class="say"><img class="fc" src="assets/chars/fruitfly_e13.webp" alt="Meva pashshasi" width="44" height="44" loading="lazy"><p><b>Meva pashshasi</b> Va albatta tekshiring. Natija har safar boshqacha. Jadvaldagidek har qatorga ○△× qo‘ying va faqat o‘tkazib yuborilgan qatorni tuzatib qayta chizing.</p></div><div class="say"><img class="fc" src="assets/chars/doctor_e13.webp" alt="Doktor" width="44" height="44" loading="lazy"><p><b>Doktor</b> Qoida — boshlanish nuqtasi, javob emas. Nimani chizish va nimani qabul qilishni chizayotgan odam hal qiladi. Bu hikoya 2-zal «AI bilan chizilgan qahramonlar»da davom etadi.</p></div>
+<div class="panel"><b>O‘zingiz sinab ko‘ring</b><ol><li>Yuqoridagi <a href="#final">yakuniy promptlar</a>dan birini nusxalang.</li><li>Qahramonning namunaviy rasmlari (to‘liq bo‘y rasmi, qahramon varag‘i) bo‘lsa, birga biriktiring. Kiyimni almashtirganda namunaviy rasmdagi kiyim qaytib kelmasligini tekshiring.</li><li>Natijani <a href="#judge">baholash jadvali</a>ning 5 qatori bilan tekshiring (3 qoida · o‘zgarmas belgilar · asosiy chiziq).</li><li>Faqat × olgan qatorlarni raqam va natija bilan qayta yozib, yana so‘rang. Bir safarda bitta qatorni tuzating.</li></ol>
+<p>Qoidalar to‘plamini yuklab olish: <a href="docs/runway_rules.json" download>runway_rules.json</a> · <a href="docs/RUNWAY_RULES.md">RUNWAY_RULES.md</a></p></div>
+<div class="next"><a href="index.uz.html">← Mundarijaga</a><a href="practice/index.uz.html">Amaliy mashg‘ulot xonasi</a><a href="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/runway_all.html">1-zal umumiy chizish qoidalari →</a></div>
+</div></section>
+<footer><div class="wrap">
+<p>Tamoyillar manbasi: ushbu turkumning qismlari — <a href="01_exaggeration.uz.html">1-qism Bo‘rttirish</a> · <a href="03_motion.uz.html">3-qism Harakat</a> · <a href="04_comic.uz.html">4-qism Kadr va hikoya</a>. Bu bob o‘sha tamoyillarni qoida jumlalari sifatida qayta yozadi; asl materialning rasmlari, matni va tuzilishi ko‘chirilmagan.</p><p>Rasmlar GPT rasm modeli bilan yaratilgan (1- va 2-to‘plamlar aynan shu sahifadagi promptlar bilan). Muqova — 16-bitli RPG uslubidagi piksel-art. Qoidalardagi barcha raqamlar (kuch, o‘q qiymatlari va h.k.) — misol.</p>
+<p>Barcha qahramonlar kattalar (Haru, Sia, Moa — yigirma yoshlarda; Rasm ustozi — o‘ttiz yoshlarning oxirida; Doktor — katta yoshli erkak). Boshqa asarlar qahramonlariga o‘xshash rasm chizmaymiz. Qahramonlar nomi, tavsifi va rasmlaridan mualliflik huquqi egasi An Sangsonning ruxsatisiz foydalanib bo‘lmaydi. Qahramon rasmlari: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
+<p>Muallif · An Sangson (M-Robo kompaniyasi rahbari) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Muallif haqida</a> · 2026-12-05 · v1.1 · <a href="https://github.com/adminmrobo/drawing_lab_fun">Repozitoriy</a></p>
+</div></footer><script>
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t).innerText;
+var done=function(){b.textContent="Nusxalandi";setTimeout(function(){b.textContent="Nusxalash"},1500)};
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}})});
+</script></body></html>

@@ -20921,3 +20921,4 @@ Tên nhân vật, thiết lập và tranh thuộc quyền của tác giả Ahn S
 - `runway.html` — 하루(형태)·시아(표현)·모아(마감)가 이 편의 원리를 규칙 카드 3줄씩으로 AI에게 건네고, 규칙 그대로(1세트)와 보강판(2세트)을 그려 X1·X2·X3·작화선생이 심사한 뒤 최종 프롬프트를 독자에게 넘기는 1관 공통 장.
 - 다시 만들기: `python3 build/runway.py` (원본 `build/runway_series.json`, 규칙 묶음 `docs/runway_rules.json`·`docs/RUNWAY_RULES.md`, 그림 요청문 `docs/runway_jobs.jsonl`). build.py로 목차를 다시 만든 뒤에는 한 번 더 돌린다.
 - 1관 통합 드로잉 규칙서: https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/runway_all.html
+- 외국어판: `runway.en.html` 등 6개 언어(원본 `build/runway_i18n.json`, 화면 글 `build/runway_ui.py`). 심사 결과는 `build/runway_series.json`의 judging·comments·final·actual.

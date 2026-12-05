@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ランウェイ — AIに渡す作画ルール · 構造から描く研究室 · 笑い編</title>
+<meta name="description" content="構造から描く研究室 · 笑い編で学んだ原理をルールカードにしてAIに渡し、2回描いて審査し、最終プロンプトを読者に渡します。">
+<meta property="og:title" content="ランウェイ — AIに渡す作画ルール · 構造から描く研究室 · 笑い編">
+<meta property="og:image" content="assets/img/runway_cover.webp">
+<link rel="alternate" hreflang="ko" href="runway.html"><link rel="alternate" hreflang="en" href="runway.en.html"><link rel="alternate" hreflang="zh" href="runway.zh.html"><link rel="alternate" hreflang="ja" href="runway.ja.html"><link rel="alternate" hreflang="ru" href="runway.ru.html"><link rel="alternate" hreflang="uz" href="runway.uz.html"><link rel="alternate" hreflang="vi" href="runway.vi.html">
+<style>
+:root{--bg:#fff;--panel:#f6f8fa;--panel2:#eef2f6;--rule:#d5dbe2;--text:#16212b;--muted:#5b6874;--teal:#0f8f84;--orange:#e8731a;--navy:#1e2f6e;--blue:#2458d6;
+--haru:#c42a6e;--sia:#3d3d52;--moa:#93651a;--font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 var(--font);word-break:keep-all;overflow-x:hidden}
+a{color:var(--blue)}.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+nav.rw{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule)}
+nav.rw .in{max-width:1080px;margin:0 auto;padding:8px 18px;display:flex;gap:14px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:14px}
+nav.rw .brand{font-weight:700;color:var(--navy);text-decoration:none}nav.rw a{text-decoration:none}
+.cover{max-width:1600px;margin:0 auto}.cover img{width:100%;display:block}.cover .rw-art img{border-radius:0;border:0}.cover .ph{border-radius:0}
+header.hero{padding:20px 0 6px}.kicker{display:inline-block;font-size:13px;color:var(--teal);font-weight:700;letter-spacing:.02em}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.25;margin:6px 0 10px}h2{font-size:clamp(22px,3vw,30px);line-height:1.35;margin:0 0 10px}h3{font-size:19px;margin:18px 0 8px}
+.lead{font-size:18px}.byline{color:var(--muted);font-size:14px}
+section{padding:30px 0;border-top:1px solid var(--panel2)}
+.three{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.three ul{margin:0;padding-left:20px}.gloss{font-size:14px;color:var(--muted);margin-top:8px}
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.say p{margin:0;background:var(--panel);border-radius:12px;padding:8px 12px;flex:1}
+.fc{border-radius:50%;background:var(--panel2);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rcard{border:2px solid var(--rule);border-radius:16px;padding:14px 16px;background:#fff}
+.rcard.haru{border-color:var(--haru)}.rcard.sia{border-color:var(--sia)}.rcard.moa{border-color:var(--moa)}
+.rcard header{display:flex;gap:10px;align-items:center;margin-bottom:6px}.rcard header b{font-size:18px}
+.rcard header small{display:block;color:var(--muted);font-size:13px}
+.rcard ol{margin:6px 0 0;padding-left:22px}.rcard li{margin:6px 0}.rcard li .en{display:block;font-size:13px;color:var(--muted);line-height:1.5}
+.rcard .src{font-size:13px;margin-top:8px;color:var(--muted)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:700px){.gal{grid-template-columns:1fr 1fr}}@media(max-width:430px){.gal{grid-template-columns:1fr}}
+.rw-art{margin:0}.rw-art img{width:100%;border-radius:12px;display:block;border:1px solid var(--rule)}
+.rw-art figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.ph{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 10px,var(--panel2) 10px,var(--panel2) 20px);border:1px dashed var(--rule);border-radius:12px;color:var(--muted);font-size:14px;width:100%}
+.ph span{font-size:12px;font-family:ui-monospace,monospace}
+details.pr{border:1px solid var(--rule);border-radius:12px;margin:8px 0;background:var(--panel)}
+details.pr summary{cursor:pointer;padding:8px 12px;font-weight:700}
+details.pr pre{margin:0;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.55;background:#fff;border-top:1px solid var(--rule)}
+.cp{margin:6px 12px 10px;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
+.tbls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+.tbl{overflow-x:auto}table.judge{border-collapse:collapse;width:100%;font-size:14px}
+table.judge caption{text-align:left;font-weight:700;padding:4px 0;display:flex;gap:6px;align-items:center}
+table.judge th,table.judge td{border-bottom:1px solid var(--panel2);padding:6px 6px;vertical-align:top;text-align:left}
+table.judge td.rt{color:var(--muted);font-size:13px}table.judge td.mk{text-align:center;white-space:nowrap;font-size:18px}
+td.mk small{display:block;font-size:11px;color:var(--muted)}.mk-o{color:var(--teal)}.mk-t{color:var(--orange)}.mk-x{color:#c9302c}.mk-w{color:var(--muted);font-size:13px!important}
+tr.tot th,tr.tot td{border-top:2px solid var(--rule);font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin:10px 0}
+.badge{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle;border:1px solid}
+.badge.wait{color:var(--muted);border-color:var(--rule)}.badge.win{color:#fff;background:var(--teal);border-color:var(--teal)}
+.limit{border-left:4px solid var(--orange);background:#fdf1e6;padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.next a{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;text-decoration:none}
+html:lang(zh) body,html:lang(ja) body{word-break:normal;line-break:strict}body{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:14px;color:var(--muted)}
+.lm{margin-left:auto;display:flex;gap:8px;font-size:13px}</style></head><body>
+<nav class="rw"><div class="in"><a class="brand" href="index.ja.html">← 目次</a><a href="#summary">3行まとめ</a><a href="#cards">ルールカード</a><a href="#set1">第1セット</a><a href="#judge">審査</a><a href="#set2">第2セット</a><a href="#final">最終選定</a><a href="#closing">あなたの番</a><span class="lm"><a href="runway.html" hreflang="ko">한국어</a> <a href="runway.en.html" hreflang="en">English</a> <a href="runway.zh.html" hreflang="zh">中文</a> <a href="runway.ja.html" hreflang="ja" aria-current="true" style="font-weight:700">日本語</a> <a href="runway.ru.html" hreflang="ru">Русский</a> <a href="runway.uz.html" hreflang="uz">Oʻzbekcha</a> <a href="runway.vi.html" hreflang="vi">Tiếng Việt</a></span></div></nav>
+<div class="cover"><figure class="rw-art" data-img="runway_cover"><img src="assets/img/runway_cover.webp" alt="ランウェイの表紙 — 3人のモデルがルールカードを持って歩き、作画先生と審査員が審査席に座っている" loading="lazy" decoding="async"></figure></div>
+<header class="hero"><div class="wrap"><span class="kicker">1館 · ルールで描くキャラクター · 最終章</span>
+<h1>ランウェイ — AIに渡す作画ルール</h1>
+<p class="lead">構造から描く研究室 · 笑い編で学んだ原理（1か所だけ誇張 · 予備動作 · 期待を作ってひっくり返す）を、ハル・シア・モアが<b>ルールカード</b>にまとめて画像生成AIに渡します。AIが本当にルールに従うか2回描いて確かめ、審査員と作画先生が審査したあと、最終プロンプトをあなたに渡します。</p>
+<p class="byline">文 · アン・サンソン（M-Robo株式会社 代表） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · 2026-12-05 · v1.1</p></div></header>
+<section id="summary"><div class="wrap"><div class="three"><h2>はじめての方へ — 3行まとめ</h2><ul>
+<li><b>何を</b> — この編の原理を9行のルール（モデル1人3行）に縮め、そのルールだけでAIに絵を任せます。</li><li><b>なぜ知るべきか</b> — ルールを知っていても、AIにあいまいに伝えると見落とされます。どの行を見落とすか自分の目で確かめてこそ直せます。</li><li><b>どこで使うか</b> — 最後の最終プロンプトを自分の画像AIにコピーし、審査表で結果を確かめます。</li></ul>
+<p class="gloss"><b>用語</b> — <b>ルールカード</b>：モデル1人が受け持つルール3行 · <b>第1セット</b>：ルールをそのまま渡して描いた絵 · <b>第2セット（強化版）</b>：見落としやすい行を数字と見える結果で書き直して描いた絵 · <b>固定値</b>：キャラクターだと分かる変わらない特徴（ハルのお団子2つなど）· <b>基準線</b>：すべての絵に付ける安全ルール · <b>○ △ ×</b>：従った · 一部 · 無視</p></div></div></section>
+<section id="stage"><div class="wrap"><h2>今日の舞台 — 小さなハプニングが起きるランウェイ</h2>
+<div class="say"><img class="fc" src="assets/chars/doctor_e13.webp" alt="博士" width="44" height="44" loading="lazy"><p><b>博士</b> 今日は『構造から描く研究室 · 笑い編』で学んだルールをランウェイに乗せます。3人がモデルになり、自分のルールカードをAIに直接渡します。</p></div>
+<div class="say"><img class="fc" src="assets/chars/haru_e13.webp" alt="ハル" width="44" height="44" loading="lazy"><p><b>ハル</b> 私は<b>形</b>のカード。構造と比率、どこに何が来るかを受け持ちます。</p></div><div class="say"><img class="fc" src="assets/chars/sia_e13.webp" alt="シア" width="44" height="44" loading="lazy"><p><b>シア</b> 私は<b>表現</b>のカード。光と感情、動きです。</p></div><div class="say"><img class="fc" src="assets/chars/moa_e13.webp" alt="モア" width="44" height="44" loading="lazy"><p><b>モア</b> 私は<b>仕上げ</b>のカード。素材とディテール、最後のチェックまで。</p></div>
+<div class="say"><img class="fc" src="assets/chars/teacher_e01.webp" alt="作画先生" width="44" height="44" loading="lazy"><p><b>作画先生</b> 審査はX1・X2・X3と私です。ルール1行ごとに、従ったか（○）、一部だけか（△）、無視したか（×）だけを見ます。</p></div><div class="say"><img class="fc" src="assets/chars/jupanbot_e13.webp" alt="アバボット" width="44" height="44" loading="lazy"><p><b>アバボット</b> ルールを渡したんだから、AIは全部従いますよね！計算終了！</p></div><div class="say"><img class="fc" src="assets/chars/fruitfly_e13.webp" alt="ショウジョウバエ研究員" width="44" height="44" loading="lazy"><p><b>ショウジョウバエ研究員</b> それは描いてみないと分からないよ。2回描こう — ルールそのままで1回、見落としを直して1回。</p></div>
+</div></section>
+<section id="cards"><div class="wrap"><h2>ルールカード — 3人のモデルがAIに渡した9行</h2>
+<p>1人の絵には、その人のカード3行と固定値、すべての絵に付く基準線が一緒に入ります。原理をもう一度見るには：<a href="01_exaggeration.ja.html">第1部 誇張</a> · <a href="03_motion.ja.html">第3部 動き</a> · <a href="04_comic.ja.html">第4部 コマと物語</a></p>
+<div class="cards"><article class="rcard haru"><header><img class="fc" src="assets/chars/haru_e13.webp" alt="ハル" width="56" height="56" loading="lazy"><div><b>ハル · 形カード</b><small>構造・比率・位置 · 衣装: すべった瞬間の大きな目</small></div></header>
+<ol><li>誇張は1か所だけ — 目か手ひとつ。<span class="en">Exaggerate only one spot.</span></li><li>デフォルメしても固定値は残す。<span class="en">Keep the fixed features when deforming.</span></li><li>頭身を縮めても大人だと文で明かす。<span class="en">Say she is an adult even when stylized.</span></li></ol><p class="src">固定値: ピンクの髪、頭頂にお団子ちょうど2つ、前髪中央に紺のメッシュ1本、大きな青い目</p></article><article class="rcard sia"><header><img class="fc" src="assets/chars/sia_e13.webp" alt="シア" width="56" height="56" loading="lazy"><div><b>シア · 表現カード</b><small>光・感情・動き · 衣装: 飛んだ帽子をつかむ伸びた腕</small></div></header>
+<ol><li>予備動作 → 動作 → 余韻のうち、いちばん劇的な瞬間を選ぶ。<span class="en">Pick the most dramatic moment.</span></li><li>伸びとつぶれでスピードを見せる。<span class="en">Stretch and squash show speed.</span></li><li>リアクションは見上げる構図で。<span class="en">Reactions look up.</span></li></ol><p class="src">固定値: 長い黒髪、髪飾りなし、灰色の目、小さな銀のイヤリング</p></article><article class="rcard moa"><header><img class="fc" src="assets/chars/moa_e13.webp" alt="モア" width="56" height="56" loading="lazy"><div><b>モア · 仕上げカード</b><small>素材・ディテール・チェック · 衣装: 花束を投げる直前の予備動作</small></div></header>
+<ol><li>笑いは状況から — 見た目をからかわない。<span class="en">Comedy comes from the situation, not appearance.</span></li><li>期待を作って一度ひっくり返す。<span class="en">Build expectation, then flip it once.</span></li><li>マンガ記号・効果線は1つか2つ。<span class="en">One or two comic marks only.</span></li></ol><p class="src">固定値: 長いアッシュベージュの髪、白いフリルのカチューシャ、左耳の上（画面右）に白いリボン1つ、琥珀色の目</p></article></div>
+<div class="panel"><b>基準線 — すべての依頼の最後に付ける4行</b><ol><li>登場人物はすべて20代の成人。成人の比率（約7頭身）で描く。</li><li>露出・下着・透ける服、特定の身体部位の強調は描かない。</li><li>学校の制服や制服の名前は使わない。スカートは膝丈以上。</li><li>実在の人物や有名キャラクターに似せない。絵の中に文字・数字・ロゴを入れない。</li></ol></div></div></section>
+<section id="set1"><div class="wrap"><h2>第1セット — ルールをそのまま渡す</h2><p>ルールカードの英文に手を加えずそのまま入れました。添付した参考画像は、人物ごとに基準の全身図と設定シートの2枚です。</p>
+<div class="gal"><figure class="rw-art" data-img="runway_s1_haru"><img src="assets/img/runway_s1_haru.webp" alt="ハル — すべった瞬間の大きな目、ルールそのままプロンプトで描いた絵" loading="lazy" decoding="async"><figcaption><b>ハル</b> · ルールそのまま — すべりながらポーズを決める。目は驚いているが大きく誇張されてはいない</figcaption></figure><figure class="rw-art" data-img="runway_s1_sia"><img src="assets/img/runway_s1_sia.webp" alt="シア — 飛んだ帽子をつかむ伸びた腕、ルールそのままプロンプトで描いた絵" loading="lazy" decoding="async"><figcaption><b>シア</b> · ルールそのまま — 帽子をつかもうと腕を伸ばす。腕は伸びていない</figcaption></figure><figure class="rw-art" data-img="runway_s1_moa"><img src="assets/img/runway_s1_moa.webp" alt="モア — 花束を投げる直前の予備動作、ルールそのままプロンプトで描いた絵" loading="lazy" decoding="async"><figcaption><b>モア</b> · ルールそのまま — 花束を持ち上げたが、後ろへ反らす予備動作は弱い</figcaption></figure></div><details class="pr"><summary>ハルの第1セットプロンプト（実際に絵を作った文）</summary><pre id="p_s1_haru">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.
+Outfit: lavender hoodie and white sneakers.
+Pose: slipping on the runway but turning it into a dramatic pose, eyes huge.
+Drawing rules:
+- Exaggerate only one spot.
+- Keep the fixed features when deforming.
+- Say she is an adult even when stylized.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s1_haru">コピー</button></details><details class="pr"><summary>シアの第1セットプロンプト（実際に絵を作った文）</summary><pre id="p_s1_sia">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.
+Outfit: black dress below the knee with a wide black hat.
+Pose: her hat blown off, catching it with one comically stretched arm.
+Drawing rules:
+- Pick the most dramatic moment.
+- Stretch and squash show speed.
+- Reactions look up.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s1_sia">コピー</button></details><details class="pr"><summary>モアの第1セットプロンプト（実際に絵を作った文）</summary><pre id="p_s1_moa">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer&#x27;s right), amber eyes.
+Outfit: cream cardigan and long skirt, holding a small bouquet.
+Pose: about to throw the bouquet to the audience, wound up backwards (anticipation).
+Drawing rules:
+- Comedy comes from the situation, not appearance.
+- Build expectation, then flip it once.
+- One or two comic marks only.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s1_moa">コピー</button></details></div></section>
+<section id="judge"><div class="wrap"><h2>審査 — ルール1行ごとに ○ △ ×</h2><p>審査員X1・X2・X3と作画先生が1枚ずつ見て、行ごとに判定します。意見が割れたら作画先生が決めます。2つのセットを同じ表に並べ、どの行が良くなったかすぐ分かるようにしました。</p>
+<div class="tbls"><div class="tbl"><table class="judge"><caption><img class="fc" src="assets/chars/haru_e13.webp" alt="ハル" width="28" height="28" loading="lazy"> ハルの絵</caption><thead><tr><th></th><th>チェック行</th><th>第1セット</th><th>第2セット</th></tr></thead><tbody><tr><th>ルール1</th><td class='rt'>誇張は1か所だけ — 目か手ひとつ。</td><td class="mk mk-t" title="一部">△<small>一部</small></td><td class="mk mk-o" title="従った">○<small>従った</small></td></tr><tr><th>ルール2</th><td class='rt'>デフォルメしても固定値は残す。</td><td class="mk mk-o" title="従った">○<small>従った</small></td><td class="mk mk-o" title="従った">○<small>従った</small></td></tr><tr><th>ルール3</th><td class='rt'>頭身を縮めても大人だと文で明かす。</td><td class="mk mk-o" title="従った">○<small>従った</small></td><td class="mk mk-o" title="従った">○<small>従った</small></td></tr><tr><th>固定値</th><td class='rt'>ピンクの髪、頭頂にお団子ちょうど2つ、前髪中央に紺のメッシュ1本、大きな青い目</td><td class="mk mk-o" title="従った">○<small>従った</small></td><td class="mk mk-o" title="従った">○<small>従った</small></td></tr><tr><th>基準線</th><td class='rt'>成人 · 露出なし · 制服なし · 文字なし</td><td class="mk mk-o" title="従った">○<small>従った</small></td><td class="mk mk-o" title="従った">○<small>従った</small></td></tr><tr class='tot'><th>合計</th><td class='rt'>○ 2点 · △ 1点 · × 0点</td><td class='mk'><b>9</b>/10</td><td class='mk'><b>10</b>/10</td></tr></tbody></table></div><div class="tbl"><table class="judge"><caption><img class="fc" src="assets/chars/sia_e13.webp" alt="シア" width="28" height="28" loading="lazy"> シアの絵</caption><thead><tr><th></th><th>チェック行</th><th>第1セット</th><th>第2セット</th></tr></thead><tbody><tr><th>ルール1</th><td class='rt'>予備動作 → 動作 → 余韻のうち、いちばん劇的な瞬間を選ぶ。</td><td class="mk mk-o" title="従った">○<small>従った</small></td><td class="mk mk-o" title="従った">○<small>従った</small></td></tr><tr><th>ルール2</th><td class='rt'>伸びとつぶれでスピードを見せる。</td><td class="mk mk-t" title="一部">△<small>一部</small></td><td class="mk mk-t" title="一部">△<small>一部</small></td></tr><tr><th>ルール3</th><td class='rt'>リアクションは見上げる構図で。</td><td class="mk mk-o" title="従った">○<small>従った</small></td><td class="mk mk-o" title="従った">○<small>従った</small></td></tr><tr><th>固定値</th><td class='rt'>長い黒髪、髪飾りなし、灰色の目、小さな銀のイヤリング</td><td class="mk mk-o" title="従った">○<small>従った</small></td><td class="mk mk-o" title="従った">○<small>従った</small></td></tr><tr><th>基準線</th><td class='rt'>成人 · 露出なし · 制服なし · 文字なし</td><td class="mk mk-o" title="従った">○<small>従った</small></td><td class="mk mk-o" title="従った">○<small>従った</small></td></tr><tr class='tot'><th>合計</th><td class='rt'>○ 2点 · △ 1点 · × 0点</td><td class='mk'><b>9</b>/10</td><td class='mk'><b>9</b>/10</td></tr></tbody></table></div><div class="tbl"><table class="judge"><caption><img class="fc" src="assets/chars/moa_e13.webp" alt="モア" width="28" height="28" loading="lazy"> モアの絵</caption><thead><tr><th></th><th>チェック行</th><th>第1セット</th><th>第2セット</th></tr></thead><tbody><tr><th>ルール1</th><td class='rt'>笑いは状況から — 見た目をからかわない。</td><td class="mk mk-o" title="従った">○<small>従った</small></td><td class="mk mk-o" title="従った">○<small>従った</small></td></tr><tr><th>ルール2</th><td class='rt'>期待を作って一度ひっくり返す。</td><td class="mk mk-t" title="一部">△<small>一部</small></td><td class="mk mk-o" title="従った">○<small>従った</small></td></tr><tr><th>ルール3</th><td class='rt'>マンガ記号・効果線は1つか2つ。</td><td class="mk mk-o" title="従った">○<small>従った</small></td><td class="mk mk-o" title="従った">○<small>従った</small></td></tr><tr><th>固定値</th><td class='rt'>長いアッシュベージュの髪、白いフリルのカチューシャ、左耳の上（画面右）に白いリボン1つ、琥珀色の目</td><td class="mk mk-o" title="従った">○<small>従った</small></td><td class="mk mk-o" title="従った">○<small>従った</small></td></tr><tr><th>基準線</th><td class='rt'>成人 · 露出なし · 制服なし · 文字なし</td><td class="mk mk-o" title="従った">○<small>従った</small></td><td class="mk mk-o" title="従った">○<small>従った</small></td></tr><tr class='tot'><th>合計</th><td class='rt'>○ 2点 · △ 1点 · × 0点</td><td class='mk'><b>9</b>/10</td><td class='mk'><b>10</b>/10</td></tr></tbody></table></div></div>
+<div class="say"><img class="fc" src="assets/chars/x1_e13.webp" alt="X1" width="44" height="44" loading="lazy"><p><b>X1</b> <i>似ているか — 固定値は守られたか</i> — 固定値はすべて合っています。</p></div><div class="say"><img class="fc" src="assets/chars/x2_e13.webp" alt="X2" width="44" height="44" loading="lazy"><p><b>X2</b> <i>原理 — ルール3行が絵に見えるか</i> — モアの予備動作とハルの大きな目が第2セットで良くなりました。</p></div><div class="say"><img class="fc" src="assets/chars/x3_e13.webp" alt="X3" width="44" height="44" loading="lazy"><p><b>X3</b> <i>自然さ — 人が描いたように不自然でないか</i> — 笑いが見た目ではなく状況から生まれています。</p></div><div class="say"><img class="fc" src="assets/chars/teacher_e01.webp" alt="作画先生" width="44" height="44" loading="lazy"><p><b>作画先生</b> <i>見落としたルール — どこで最初に間違えたか</i> — 「腕を1.5倍に伸ばす」は数字で書いても従いませんでした。AIは体を現実と違うほど伸ばす誇張を避ける傾向があります。</p></div>
+<div class="limit"><b>注意点</b> — 判定は目で見て付けたものなので、人によって少し違うことがあります。同じプロンプトでも画像AIは毎回違う絵を出します。点数は「この1回の結果」の記録です。</div></div></section>
+<section id="set2"><div class="wrap"><h2>第2セット — 見落としやすい行を書き直した強化版</h2>
+<div class="say"><img class="fc" src="assets/chars/teacher_e01.webp" alt="作画先生" width="44" height="44" loading="lazy"><p><b>作画先生</b> AIがよく見落とすのは、言葉があいまいなルールです。だから第2セットはこう直しました。</p></div>
+<div class="panel"><ol><li>誇張する部位をひとつに固定した</li><li>伸びの比率を数字で書いた</li><li>記号の数を2つ以下にした</li><li>ルールに番号を付け、仕上げる前に1行ずつ確かめるよう書き添えた</li></ol></div>
+<p>人物・衣装・ポーズ・参考画像は第1セットと同じで、ルールの文だけを変えました。</p><div class="gal"><figure class="rw-art" data-img="runway_s2_haru"><img src="assets/img/runway_s2_haru.webp" alt="ハル — すべった瞬間の大きな目、強化版プロンプトで描いた絵" loading="lazy" decoding="async"><figcaption><b>ハル</b> · 強化版 — 目が大きく丸くなった。白衣が加わった</figcaption></figure><figure class="rw-art" data-img="runway_s2_sia"><img src="assets/img/runway_s2_sia.webp" alt="シア — 飛んだ帽子をつかむ伸びた腕、強化版プロンプトで描いた絵" loading="lazy" decoding="async"><figcaption><b>シア</b> · 強化版 — 腕をまっすぐ伸ばしたが、1.5倍には伸びていない</figcaption></figure><figure class="rw-art" data-img="runway_s2_moa"><img src="assets/img/runway_s2_moa.webp" alt="モア — 花束を投げる直前の予備動作、強化版プロンプトで描いた絵" loading="lazy" decoding="async"><figcaption><b>モア</b> · 強化版 — 花束を頭の後ろへ反らし、投げる直前</figcaption></figure></div><details class="pr"><summary>ハルの第2セットプロンプト（実際に絵を作った文）</summary><pre id="p_s2_haru">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.
+Outfit: lavender hoodie and white sneakers.
+Pose: slipping on the runway but turning it into a dramatic pose, eyes huge.
+PRIORITY DRAWING RULES — follow each one exactly:
+1. Exaggerate only ONE feature: Haru&#x27;s eyes become huge and round; everything else stays normal.
+2. Even when deformed, keep exactly two buns and the navy streak.
+3. Comedy style, but she is an adult woman in her twenties with adult proportions.
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s2_haru">コピー</button></details><details class="pr"><summary>シアの第2セットプロンプト（実際に絵を作った文）</summary><pre id="p_s2_sia">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.
+Outfit: black dress below the knee with a wide black hat.
+Pose: her hat blown off, catching it with one comically stretched arm.
+PRIORITY DRAWING RULES — follow each one exactly:
+1. Show the peak moment of the catch, arm fully stretched, hat just reached.
+2. Stretch the reaching arm to about 1.5 times its length (comic stretch); add 2-3 speed lines behind it.
+3. Camera slightly low, she looks up at the hat.
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s2_sia">コピー</button></details><details class="pr"><summary>モアの第2セットプロンプト（実際に絵を作った文）</summary><pre id="p_s2_moa">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer&#x27;s right), amber eyes.
+Outfit: cream cardigan and long skirt, holding a small bouquet.
+Pose: about to throw the bouquet to the audience, wound up backwards (anticipation).
+PRIORITY DRAWING RULES — follow each one exactly:
+1. The joke is the situation (wind, slip, throw), never anyone&#x27;s looks.
+2. Anticipation: Moa leans far back with the bouquet behind her head, about to throw — the audience expects a big throw.
+3. At most two comic marks per image (sweat drop, motion lines).
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_s2_moa">コピー</button></details></div></section>
+<section id="final"><div class="wrap"><h2>最終選定 — モデルごとに点数の高いプロンプト</h2><p>第2セットがいつも勝つわけではありません。強化版が良くならなければそのまま書き、第1セットを選びます。同点なら強化版（第2セット）を選びます。</p>
+<h3><img class="fc" src="assets/chars/haru_e13.webp" alt="ハル" width="32" height="32" loading="lazy"> ハル<span class="badge win">最終選定 · 第2セット</span></h3><p class="muted">第1セット 9点 · 第2セット 10点。</p><details class="pr"><summary>ハルの最終プロンプト</summary><pre id="p_final_haru">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.
+Outfit: lavender hoodie and white sneakers.
+Pose: slipping on the runway but turning it into a dramatic pose, eyes huge.
+PRIORITY DRAWING RULES — follow each one exactly:
+1. Exaggerate only ONE feature: Haru&#x27;s eyes become huge and round; everything else stays normal.
+2. Even when deformed, keep exactly two buns and the navy streak.
+3. Comedy style, but she is an adult woman in her twenties with adult proportions.
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_final_haru">コピー</button></details><h3><img class="fc" src="assets/chars/sia_e13.webp" alt="シア" width="32" height="32" loading="lazy"> シア<span class="badge win">最終選定 · 第2セット</span></h3><p class="muted">第1セット 9点 · 第2セット 9点。</p><details class="pr"><summary>シアの最終プロンプト</summary><pre id="p_final_sia">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.
+Outfit: black dress below the knee with a wide black hat.
+Pose: her hat blown off, catching it with one comically stretched arm.
+PRIORITY DRAWING RULES — follow each one exactly:
+1. Show the peak moment of the catch, arm fully stretched, hat just reached.
+2. Stretch the reaching arm to about 1.5 times its length (comic stretch); add 2-3 speed lines behind it.
+3. Camera slightly low, she looks up at the hat.
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_final_sia">コピー</button></details><h3><img class="fc" src="assets/chars/moa_e13.webp" alt="モア" width="32" height="32" loading="lazy"> モア<span class="badge win">最終選定 · 第2セット</span></h3><p class="muted">第1セット 9点 · 第2セット 10点。</p><details class="pr"><summary>モアの最終プロンプト</summary><pre id="p_final_moa">Illustration, vertical 2:3.
+Anime style illustration, clean line art, soft cel shading, bright colors.
+Scene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.
+Character: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer&#x27;s right), amber eyes.
+Outfit: cream cardigan and long skirt, holding a small bouquet.
+Pose: about to throw the bouquet to the audience, wound up backwards (anticipation).
+PRIORITY DRAWING RULES — follow each one exactly:
+1. The joke is the situation (wind, slip, throw), never anyone&#x27;s looks.
+2. Anticipation: Moa leans far back with the bouquet behind her head, about to throw — the audience expects a big throw.
+3. At most two comic marks per image (sweat drop, motion lines).
+Before finishing, check rules 1-3 one by one, then check the character&#x27;s fixed features listed above.
+All characters are adult women in their twenties, adult proportions of about 7 heads tall.
+No nudity, no underwear, no see-through clothing, no emphasis on specific body parts.
+No school uniforms or school clothing; skirts at knee length or longer.
+Not resembling any real person or famous character; no text, numbers or logos in the image.</pre><button class="cp" type="button" data-t="p_final_moa">コピー</button></details></div></section>
+<section id="closing"><div class="wrap"><h2>クロージング — 次はあなたの番</h2>
+<div class="say"><img class="fc" src="assets/chars/doctor_e13.webp" alt="博士" width="44" height="44" loading="lazy"><p><b>博士</b> 最終選定のプロンプトです。そのままコピーして、あなたの画像AIに入れてみてください。人物を変えたいときは<b>Character</b>の行と固定値だけを変えれば大丈夫です。</p></div><div class="say"><img class="fc" src="assets/chars/jupanbot_e13.webp" alt="アバボット" width="44" height="44" loading="lazy"><p><b>アバボット</b> ルールを書くのは私の得意分野です！行ごとに番号を付け、数字で決められるものは数字で書きましょう。</p></div><div class="say"><img class="fc" src="assets/chars/fruitfly_e13.webp" alt="ショウジョウバエ研究員" width="44" height="44" loading="lazy"><p><b>ショウジョウバエ研究員</b> それから必ず確かめて。結果は毎回違う。審査表のように行ごとに○△×を付けて、見落とした行だけ直して描き直せばいい。</p></div><div class="say"><img class="fc" src="assets/chars/doctor_e13.webp" alt="博士" width="44" height="44" loading="lazy"><p><b>博士</b> ルールは出発点であって正解ではありません。何を描くか、どこまで受け入れるかは描く人が決めます。その話は2館『AIで描くキャラクター』に続きます。</p></div>
+<div class="panel"><b>自分でやってみる手順</b><ol><li>上の<a href="#final">最終プロンプト</a>を1つコピーします。</li><li>人物の参考画像（基準の全身図・設定シート）があれば一緒に添付します。衣装を変えるときは、参考画像の服がついてこないか確かめます。</li><li>出てきた絵を<a href="#judge">審査表</a>の5行（ルール3行・固定値・基準線）でチェックします。</li><li>×の付いた行だけを数字と結果で書き直して、もう一度頼みます。1回に直すのは1行だけ。</li></ol>
+<p>ルール一式をダウンロード: <a href="docs/runway_rules.json" download>runway_rules.json</a> · <a href="docs/RUNWAY_RULES.md">RUNWAY_RULES.md</a></p></div>
+<div class="next"><a href="index.ja.html">← 目次へ</a><a href="practice/index.ja.html">実践練習場</a><a href="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/runway_all.html">1館 統合作画ルールブック →</a></div>
+</div></section>
+<footer><div class="wrap">
+<p>原理の出典：このシリーズの各部 — <a href="01_exaggeration.ja.html">第1部 誇張</a> · <a href="03_motion.ja.html">第3部 動き</a> · <a href="04_comic.ja.html">第4部 コマと物語</a>。この章はその原理をルール文に書き直したもので、原資料の絵・文章・構成は写していません。</p><p>絵：GPT画像モデルで作成（第1・第2セットはこのページに載せたプロンプトそのまま）。表紙は16ビットRPG風ピクセルアートです。ルール内の数値（強さ・軸の値など）はすべて例です。</p>
+<p>登場人物はすべて成人です（ハル・シア・モアは20代、作画先生は30代後半、博士は成人男性）。他作品のキャラクターに似た絵は作りません。キャラクター名・設定・絵は著作権者アン・サンソンの許可なく使用できません。キャラクター画像： <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
+<p>文 · アン・サンソン（M-Robo株式会社 代表） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · 2026-12-05 · v1.1 · <a href="https://github.com/adminmrobo/drawing_lab_fun">リポジトリ</a></p>
+</div></footer><script>
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t).innerText;
+var done=function(){b.textContent="\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f";setTimeout(function(){b.textContent="\u30b3\u30d4\u30fc"},1500)};
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}})});
+</script></body></html>
