@@ -1,4 +1,4 @@
-# 런웨이 — AI에게 건네는 드로잉 규칙 v1.0
+# 런웨이 — AI에게 건네는 드로잉 규칙 v1.1
 
 > 구조 먼저 그리기 연구실 · 웃음 편 · 1관 마지막 장. 페이지: https://adminmrobo.github.io/drawing_lab_fun/runway.html
 
@@ -27,7 +27,7 @@
    1세트: `Say she is an adult even when stylized.`  
    2세트: `Comedy style, but she is an adult woman in her twenties with adult proportions.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.
@@ -61,7 +61,7 @@ Not resembling any real person or famous character; no text, numbers or logos in
    1세트: `Reactions look up.`  
    2세트: `Camera slightly low, she looks up at the hat.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.
@@ -95,7 +95,7 @@ Not resembling any real person or famous character; no text, numbers or logos in
    1세트: `One or two comic marks only.`  
    2세트: `At most two comic marks per image (sweat drop, motion lines).`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.

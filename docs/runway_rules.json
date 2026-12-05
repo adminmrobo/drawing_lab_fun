@@ -1,6 +1,6 @@
 {
  "title": "런웨이 — AI에게 건네는 드로잉 규칙 · 구조 먼저 그리기 연구실 · 웃음 편",
- "version": "1.0",
+ "version": "1.1",
  "source": "https://adminmrobo.github.io/drawing_lab_fun/runway.html",
  "baseline": [
   {
@@ -45,7 +45,7 @@
      "en_reinforced": "Comedy style, but she is an adult woman in her twenties with adult proportions."
     }
    ],
-   "final": "s2 (후보)",
+   "final": "s2",
    "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.\nCharacter: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.\nOutfit: lavender hoodie and white sneakers.\nPose: slipping on the runway but turning it into a dramatic pose, eyes huge.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Exaggerate only ONE feature: Haru's eyes become huge and round; everything else stays normal.\n2. Even when deformed, keep exactly two buns and the navy streak.\n3. Comedy style, but she is an adult woman in her twenties with adult proportions.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
   },
   "sia": {
@@ -72,7 +72,7 @@
      "en_reinforced": "Camera slightly low, she looks up at the hat."
     }
    ],
-   "final": "s2 (후보)",
+   "final": "s2",
    "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.\nCharacter: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.\nOutfit: black dress below the knee with a wide black hat.\nPose: her hat blown off, catching it with one comically stretched arm.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Show the peak moment of the catch, arm fully stretched, hat just reached.\n2. Stretch the reaching arm to about 1.5 times its length (comic stretch); add 2-3 speed lines behind it.\n3. Camera slightly low, she looks up at the hat.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
   },
   "moa": {
@@ -99,10 +99,69 @@
      "en_reinforced": "At most two comic marks per image (sweat drop, motion lines)."
     }
    ],
-   "final": "s2 (후보)",
+   "final": "s2",
    "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (a slightly slippery glossy runway), soft daylight, a few audience silhouettes far in the background. Framing: full body.\nCharacter: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes.\nOutfit: cream cardigan and long skirt, holding a small bouquet.\nPose: about to throw the bouquet to the audience, wound up backwards (anticipation).\nPRIORITY DRAWING RULES — follow each one exactly:\n1. The joke is the situation (wind, slip, throw), never anyone's looks.\n2. Anticipation: Moa leans far back with the bouquet behind her head, about to throw — the audience expects a big throw.\n3. At most two comic marks per image (sweat drop, motion lines).\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
   }
  },
- "judging": {},
+ "judging": {
+  "s1": {
+   "haru": {
+    "rules": [
+     "~",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "sia": {
+    "rules": [
+     "o",
+     "~",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "moa": {
+    "rules": [
+     "o",
+     "~",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   }
+  },
+  "s2": {
+   "haru": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "sia": {
+    "rules": [
+     "o",
+     "~",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "moa": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   }
+  }
+ },
  "note": "규칙 속 숫자는 예시값입니다."
 }
